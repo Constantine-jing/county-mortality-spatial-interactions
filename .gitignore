@@ -1,0 +1,25 @@
+# downloads, county data and generated files stay on your machine
+/data/
+/output/
+
+# credentials and local configuration
+.Renviron
+.Rprofile
+.env*
+*.pem
+*.key
+
+# R, editors and operating systems
+.Rproj.user/
+*.Rproj
+.Rhistory
+.RData
+.Ruserdata
+*.rds
+*.RDS
+*.log
+*.o
+*.so
+*.dll
+.DS_Store
+Thumbs.db

@@ -1,0 +1,382 @@
+id,paper_item,description,published,digits,kind,support
+rr_low_pooled_median,Section 5.4,"poverty rate ratio at 5.6% uninsurance, median",1.3,2,value,recomputed from posterior draws
+rr_low_pooled_lo,Section 5.4,"poverty rate ratio at 5.6% uninsurance, lo",1.22,2,value,recomputed from posterior draws
+rr_low_pooled_hi,Section 5.4,"poverty rate ratio at 5.6% uninsurance, hi",1.39,2,value,recomputed from posterior draws
+rr_high_pooled_median,Section 5.4,"poverty rate ratio at 11.4% uninsurance, median",1.17,2,value,recomputed from posterior draws
+rr_high_pooled_lo,Section 5.4,"poverty rate ratio at 11.4% uninsurance, lo",1.1,2,value,recomputed from posterior draws
+rr_high_pooled_hi,Section 5.4,"poverty rate ratio at 11.4% uninsurance, hi",1.26,2,value,recomputed from posterior draws
+rr_ratio_pooled_exp_mean_log,Table 4(b),"ratio of rate ratios, exp mean log",0.902,3,value,recomputed from posterior draws
+rr_ratio_pooled_lo,Table 4(b),"ratio of rate ratios, lo",0.824,3,value,recomputed from posterior draws
+rr_ratio_pooled_hi,Table 4(b),"ratio of rate ratios, hi",0.986,3,value,recomputed from posterior draws
+rr_ratio_pooled_median,Table S19(a),"ratio of rate ratios, median",0.903,3,value,recomputed from posterior draws
+contrast_quartiles_mean,Table S18(a),"log contrast at the quartiles, mean",-0.1031,4,value,recomputed from posterior draws
+contrast_quartiles_lo,Table S18(a),"log contrast at the quartiles, lo",-0.1941,4,value,recomputed from posterior draws
+contrast_quartiles_hi,Table S18(a),"log contrast at the quartiles, hi",-0.0142,4,value,recomputed from posterior draws
+contrast_quartiles_probability_negative,Table S19(b),posterior probability of a negative contrast,0.988,3,value,recomputed from posterior draws
+prior_smaller_ratio,Table S19(b),"prior scale 0.005/1.5, ratio",0.903,3,value,recomputed from posterior draws
+prior_smaller_ratio_lo,Table S19(b),"prior scale 0.005/1.5, ratio lo",0.826,3,value,recomputed from posterior draws
+prior_smaller_ratio_hi,Table S19(b),"prior scale 0.005/1.5, ratio hi",0.984,3,value,recomputed from posterior draws
+prior_smaller_probability_negative,Table S19(b),"prior scale 0.005/1.5, probability negative",0.989,3,value,recomputed from posterior draws
+prior_larger_ratio,Table S19(b),"prior scale 1.5 x 0.005, ratio",0.901,3,value,recomputed from posterior draws
+prior_larger_ratio_lo,Table S19(b),"prior scale 1.5 x 0.005, ratio lo",0.821,3,value,recomputed from posterior draws
+prior_larger_ratio_hi,Table S19(b),"prior scale 1.5 x 0.005, ratio hi",0.988,3,value,recomputed from posterior draws
+prior_larger_probability_negative,Table S19(b),"prior scale 1.5 x 0.005, probability negative",0.987,3,value,recomputed from posterior draws
+prior_smaller_mean,Table S19(b),"prior scale 0.005/1.5, mean log contrast",-0.1015,4,value,recomputed from posterior draws
+prior_larger_mean,Table S19(b),"prior scale 1.5 x 0.005, mean log contrast",-0.1043,4,value,recomputed from posterior draws
+rr_low_pooled_exp_mean_log,Table S19(a),"rate ratio at 5.6% uninsurance, pooled, exp mean log",1.301,3,value,recomputed from posterior draws
+rr_low_pooled_probability_above_1,Table S19(a),"rate ratio at 5.6% uninsurance, pooled, probability above 1",1,3,value,recomputed from posterior draws
+rr_low_chain1_median,Table S19(a),"rate ratio at 5.6% uninsurance, chain1, median",1.302,3,value,recomputed from posterior draws
+rr_low_chain1_lo,Table S19(a),"rate ratio at 5.6% uninsurance, chain1, lo",1.218,3,value,recomputed from posterior draws
+rr_low_chain1_hi,Table S19(a),"rate ratio at 5.6% uninsurance, chain1, hi",1.393,3,value,recomputed from posterior draws
+rr_low_chain1_exp_mean_log,Table S19(a),"rate ratio at 5.6% uninsurance, chain1, exp mean log",1.302,3,value,recomputed from posterior draws
+rr_low_chain1_probability_above_1,Table S19(a),"rate ratio at 5.6% uninsurance, chain1, probability above 1",1,3,value,recomputed from posterior draws
+rr_low_chain2_median,Table S19(a),"rate ratio at 5.6% uninsurance, chain2, median",1.3,3,value,recomputed from posterior draws
+rr_low_chain2_lo,Table S19(a),"rate ratio at 5.6% uninsurance, chain2, lo",1.217,3,value,recomputed from posterior draws
+rr_low_chain2_hi,Table S19(a),"rate ratio at 5.6% uninsurance, chain2, hi",1.391,3,value,recomputed from posterior draws
+rr_low_chain2_exp_mean_log,Table S19(a),"rate ratio at 5.6% uninsurance, chain2, exp mean log",1.3,3,value,recomputed from posterior draws
+rr_low_chain2_probability_above_1,Table S19(a),"rate ratio at 5.6% uninsurance, chain2, probability above 1",1,3,value,recomputed from posterior draws
+rr_high_pooled_exp_mean_log,Table S19(a),"rate ratio at 11.4% uninsurance, pooled, exp mean log",1.174,3,value,recomputed from posterior draws
+rr_high_pooled_probability_above_1,Table S19(a),"rate ratio at 11.4% uninsurance, pooled, probability above 1",1,3,value,recomputed from posterior draws
+rr_high_chain1_median,Table S19(a),"rate ratio at 11.4% uninsurance, chain1, median",1.173,3,value,recomputed from posterior draws
+rr_high_chain1_lo,Table S19(a),"rate ratio at 11.4% uninsurance, chain1, lo",1.096,3,value,recomputed from posterior draws
+rr_high_chain1_hi,Table S19(a),"rate ratio at 11.4% uninsurance, chain1, hi",1.258,3,value,recomputed from posterior draws
+rr_high_chain1_exp_mean_log,Table S19(a),"rate ratio at 11.4% uninsurance, chain1, exp mean log",1.174,3,value,recomputed from posterior draws
+rr_high_chain1_probability_above_1,Table S19(a),"rate ratio at 11.4% uninsurance, chain1, probability above 1",1,3,value,recomputed from posterior draws
+rr_high_chain2_median,Table S19(a),"rate ratio at 11.4% uninsurance, chain2, median",1.174,3,value,recomputed from posterior draws
+rr_high_chain2_lo,Table S19(a),"rate ratio at 11.4% uninsurance, chain2, lo",1.095,3,value,recomputed from posterior draws
+rr_high_chain2_hi,Table S19(a),"rate ratio at 11.4% uninsurance, chain2, hi",1.257,3,value,recomputed from posterior draws
+rr_high_chain2_exp_mean_log,Table S19(a),"rate ratio at 11.4% uninsurance, chain2, exp mean log",1.174,3,value,recomputed from posterior draws
+rr_high_chain2_probability_above_1,Table S19(a),"rate ratio at 11.4% uninsurance, chain2, probability above 1",1,3,value,recomputed from posterior draws
+rr_ratio_chain1_median,Table S19(a),"ratio of rate ratios, chain1, median",0.902,3,value,recomputed from posterior draws
+rr_ratio_chain1_lo,Table S19(a),"ratio of rate ratios, chain1, lo",0.823,3,value,recomputed from posterior draws
+rr_ratio_chain1_hi,Table S19(a),"ratio of rate ratios, chain1, hi",0.987,3,value,recomputed from posterior draws
+rr_ratio_chain1_exp_mean_log,Table S19(a),"ratio of rate ratios, chain1, exp mean log",0.902,3,value,recomputed from posterior draws
+rr_ratio_chain1_probability_above_1,Table S19(a),"ratio of rate ratios, chain1, probability above 1",0.013,3,value,recomputed from posterior draws
+rr_ratio_chain2_median,Table S19(a),"ratio of rate ratios, chain2, median",0.903,3,value,recomputed from posterior draws
+rr_ratio_chain2_lo,Table S19(a),"ratio of rate ratios, chain2, lo",0.824,3,value,recomputed from posterior draws
+rr_ratio_chain2_hi,Table S19(a),"ratio of rate ratios, chain2, hi",0.985,3,value,recomputed from posterior draws
+rr_ratio_chain2_exp_mean_log,Table S19(a),"ratio of rate ratios, chain2, exp mean log",0.902,3,value,recomputed from posterior draws
+rr_ratio_chain2_probability_above_1,Table S19(a),"ratio of rate ratios, chain2, probability above 1",0.011,3,value,recomputed from posterior draws
+contrast_quartiles_sd,Table S18(a),"log contrast at the quartiles, sd",0.0457,4,value,recomputed from posterior draws
+contrast_quartiles_median,Table S29(a),"log contrast at the quartiles, median",-0.1024,4,value,recomputed from posterior draws
+contrast_grid_quartiles_mean,Table S18(a),"log contrast at grid points nearest the quartiles, mean",-0.0939,4,value,recomputed from posterior draws
+contrast_grid_quartiles_lo,Table S18(a),"log contrast at grid points nearest the quartiles, lo",-0.1824,4,value,recomputed from posterior draws
+contrast_grid_quartiles_hi,Table S18(a),"log contrast at grid points nearest the quartiles, hi",-0.0084,4,value,recomputed from posterior draws
+contrast_grid_quartiles_sd,Table S18(a),"log contrast at grid points nearest the quartiles, sd",0.0441,4,value,recomputed from posterior draws
+contrast_grid_quartiles_exp_mean,Table S18(a),"log contrast at grid points nearest the quartiles, exp mean",0.91,3,value,recomputed from posterior draws
+contrast_grid_quartiles_probability_negative,Table S29(a),"log contrast at grid points nearest the quartiles, probability negative",0.9839,4,value,recomputed from posterior draws
+contrast_grid_quartiles_median,Table S29(a),"log contrast at grid points nearest the quartiles, median",-0.0932,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_mean,Table S18(a),"log contrast at grid points nearest the 10th and 90th percentiles, mean",-0.3059,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_lo,Table S18(a),"log contrast at grid points nearest the 10th and 90th percentiles, lo",-0.4943,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_hi,Table S18(a),"log contrast at grid points nearest the 10th and 90th percentiles, hi",-0.1301,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_sd,Table S18(a),"log contrast at grid points nearest the 10th and 90th percentiles, sd",0.0926,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_exp_mean,Table S18(a),"log contrast at grid points nearest the 10th and 90th percentiles, exp mean",0.736,3,value,recomputed from posterior draws
+contrast_grid_10th_90th_probability_negative,Table S29(a),"log contrast at grid points nearest the 10th and 90th percentiles, probability negative",0.9998,4,value,recomputed from posterior draws
+contrast_grid_10th_90th_median,Table S29(a),"log contrast at grid points nearest the 10th and 90th percentiles, median",-0.3039,4,value,recomputed from posterior draws
+f8_residual_variance_mean,Table 4(a),"poverty-uninsurance model, residual variance, mean",0.0729,4,value,recomputed from posterior draws
+f8_residual_variance_median,Table S16(a),"poverty-uninsurance model, residual variance, median",0.0728,4,value,recomputed from posterior draws
+f8_residual_variance_lo,Table 4(a),"poverty-uninsurance model, residual variance, lo",0.0663,4,value,recomputed from posterior draws
+f8_residual_variance_hi,Table 4(a),"poverty-uninsurance model, residual variance, hi",0.0798,4,value,recomputed from posterior draws
+f8_residual_variance_ess1,Table 4(a),"poverty-uninsurance model, residual variance, ess1",2412,0,value,recomputed from posterior draws
+f8_residual_variance_ess2,Table 4(a),"poverty-uninsurance model, residual variance, ess2",2282,0,value,recomputed from posterior draws
+f8_residual_variance_split_rhat,Table 4(a),"poverty-uninsurance model, residual variance, split rhat",1.0001,4,value,recomputed from posterior draws
+f8_spatial_variance_mean,Table 4(a),"poverty-uninsurance model, spatial variance, mean",0.178,3,value,recomputed from posterior draws
+f8_spatial_variance_median,Table S16(a),"poverty-uninsurance model, spatial variance, median",0.1762,4,value,recomputed from posterior draws
+f8_spatial_variance_lo,Table 4(a),"poverty-uninsurance model, spatial variance, lo",0.143,4,value,recomputed from posterior draws
+f8_spatial_variance_hi,Table 4(a),"poverty-uninsurance model, spatial variance, hi",0.2241,4,value,recomputed from posterior draws
+f8_spatial_variance_ess1,Table 4(a),"poverty-uninsurance model, spatial variance, ess1",1635,0,value,recomputed from posterior draws
+f8_spatial_variance_ess2,Table 4(a),"poverty-uninsurance model, spatial variance, ess2",1556,0,value,recomputed from posterior draws
+f8_spatial_variance_split_rhat,Table 4(a),"poverty-uninsurance model, spatial variance, split rhat",1.0002,4,value,recomputed from posterior draws
+f8_spatial_range_mean,Table 4(a),"poverty-uninsurance model, spatial range, mean",0.022,4,value,recomputed from posterior draws
+f8_spatial_range_median,Table S16(a),"poverty-uninsurance model, spatial range, median",0.0218,4,value,recomputed from posterior draws
+f8_spatial_range_lo,Table 4(a),"poverty-uninsurance model, spatial range, lo",0.0181,4,value,recomputed from posterior draws
+f8_spatial_range_hi,Table 4(a),"poverty-uninsurance model, spatial range, hi",0.0268,4,value,recomputed from posterior draws
+f8_spatial_range_ess1,Table 4(a),"poverty-uninsurance model, spatial range, ess1",1380,0,value,recomputed from posterior draws
+f8_spatial_range_ess2,Table 4(a),"poverty-uninsurance model, spatial range, ess2",1301,0,value,recomputed from posterior draws
+f8_spatial_range_split_rhat,Table 4(a),"poverty-uninsurance model, spatial range, split rhat",1.0003,4,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_mean,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, mean",0.0117,4,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_median,Table S16(a),"poverty-uninsurance model, interaction smoothing variance, median",0.009,4,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_lo,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, lo",0.002,4,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_hi,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, hi",0.0372,4,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_ess1,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, ess1",535,0,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_ess2,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, ess2",435,0,value,recomputed from posterior draws
+f8_interaction_smoothing_variance_split_rhat,Table 4(a),"poverty-uninsurance model, interaction smoothing variance, split rhat",1.0041,4,value,recomputed from posterior draws
+f8_contrast_split_rhat,Table S34(a),"poverty-uninsurance model, contrast, split R-hat",1.0,4,value,recomputed from posterior draws
+dispensing_contrast_mean,Table S18(b),"dispensing-poverty log contrast, mean",-0.024,3,value,recomputed from posterior draws
+dispensing_contrast_lo,Table S18(b),"dispensing-poverty log contrast, lo",-0.097,3,value,recomputed from posterior draws
+dispensing_contrast_hi,Table S18(b),"dispensing-poverty log contrast, hi",0.046,3,value,recomputed from posterior draws
+dispensing_ratio_mean,Section S4.1,"dispensing-poverty ratio of rate ratios, mean",0.98,2,value,recomputed from posterior draws
+dispensing_ratio_lo,Section S4.1,"dispensing-poverty ratio of rate ratios, lo",0.91,2,value,recomputed from posterior draws
+dispensing_ratio_hi,Section S4.1,"dispensing-poverty ratio of rate ratios, hi",1.05,2,value,recomputed from posterior draws
+dispensing_contrast_probability_negative,Table S18(b),"dispensing-poverty contrast, probability negative",0.76,2,value,recomputed from posterior draws
+dispensing_contrast_grid_quartiles_mean,Table S18(b),"dispensing-poverty contrast, grid quartiles, mean",-0.016,3,value,recomputed from posterior draws
+dispensing_contrast_grid_quartiles_lo,Table S18(b),"dispensing-poverty contrast, grid quartiles, lo",-0.087,3,value,recomputed from posterior draws
+dispensing_contrast_grid_quartiles_hi,Table S18(b),"dispensing-poverty contrast, grid quartiles, hi",0.056,3,value,recomputed from posterior draws
+dispensing_contrast_grid_quartiles_probability_negative,Table S18(b),"dispensing-poverty contrast, grid quartiles, probability negative",0.68,2,value,recomputed from posterior draws
+dispensing_contrast_grid_10th_90th_mean,Table S18(b),"dispensing-poverty contrast, grid 10th 90th, mean",-0.094,3,value,recomputed from posterior draws
+dispensing_contrast_grid_10th_90th_lo,Table S18(b),"dispensing-poverty contrast, grid 10th 90th, lo",-0.221,3,value,recomputed from posterior draws
+dispensing_contrast_grid_10th_90th_hi,Table S18(b),"dispensing-poverty contrast, grid 10th 90th, hi",0.037,3,value,recomputed from posterior draws
+dispensing_contrast_grid_10th_90th_probability_negative,Table S18(b),"dispensing-poverty contrast, grid 10th 90th, probability negative",0.92,2,value,recomputed from posterior draws
+f10_residual_variance_median,Table S16(a),"dispensing-poverty model, residual variance, median",0.07417,5,value,recomputed from posterior draws
+f10_residual_variance_lo,Table S16(a),"dispensing-poverty model, residual variance, lo",0.06768,5,value,recomputed from posterior draws
+f10_residual_variance_hi,Table S16(a),"dispensing-poverty model, residual variance, hi",0.08113,5,value,recomputed from posterior draws
+f10_residual_variance_ess1,Table S34(a),"dispensing-poverty model, residual variance, ess1",3547.1,1,value,recomputed from posterior draws
+f10_residual_variance_ess2,Table S34(a),"dispensing-poverty model, residual variance, ess2",3942.8,1,value,recomputed from posterior draws
+f10_residual_variance_split_rhat,Table S34(a),"dispensing-poverty model, residual variance, split rhat",1.0005,4,value,recomputed from posterior draws
+f10_spatial_variance_median,Table S16(a),"dispensing-poverty model, spatial variance, median",0.1777,4,value,recomputed from posterior draws
+f10_spatial_variance_lo,Table S16(a),"dispensing-poverty model, spatial variance, lo",0.1439,4,value,recomputed from posterior draws
+f10_spatial_variance_hi,Table S16(a),"dispensing-poverty model, spatial variance, hi",0.2292,4,value,recomputed from posterior draws
+f10_spatial_variance_ess1,Table S34(a),"dispensing-poverty model, spatial variance, ess1",2298.6,1,value,recomputed from posterior draws
+f10_spatial_variance_ess2,Table S34(a),"dispensing-poverty model, spatial variance, ess2",2452.9,1,value,recomputed from posterior draws
+f10_spatial_variance_split_rhat,Table S34(a),"dispensing-poverty model, spatial variance, split rhat",1.0004,4,value,recomputed from posterior draws
+f10_spatial_range_median,Table S16(a),"dispensing-poverty model, spatial range, median",0.02241,5,value,recomputed from posterior draws
+f10_spatial_range_lo,Table S16(a),"dispensing-poverty model, spatial range, lo",0.01857,5,value,recomputed from posterior draws
+f10_spatial_range_hi,Table S16(a),"dispensing-poverty model, spatial range, hi",0.02774,5,value,recomputed from posterior draws
+f10_spatial_range_ess1,Table S34(a),"dispensing-poverty model, spatial range, ess1",2004.4,1,value,recomputed from posterior draws
+f10_spatial_range_ess2,Table S34(a),"dispensing-poverty model, spatial range, ess2",1967.8,1,value,recomputed from posterior draws
+f10_spatial_range_split_rhat,Table S34(a),"dispensing-poverty model, spatial range, split rhat",1.0009,4,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_median,Table S16(a),"dispensing-poverty model, interaction smoothing variance, median",0.003643,6,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_lo,Table S16(a),"dispensing-poverty model, interaction smoothing variance, lo",0.001113,6,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_hi,Table S16(a),"dispensing-poverty model, interaction smoothing variance, hi",0.01596,5,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_ess1,Table S34(a),"dispensing-poverty model, interaction smoothing variance, ess1",558.9,1,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_ess2,Table S34(a),"dispensing-poverty model, interaction smoothing variance, ess2",547.3,1,value,recomputed from posterior draws
+f10_interaction_smoothing_variance_split_rhat,Table S34(a),"dispensing-poverty model, interaction smoothing variance, split rhat",1.0011,4,value,recomputed from posterior draws
+points,Table 5,supported grid points,224,0,count,re-tabulated from stored intervals
+county_excluded,Table 5(a),"county reference, intervals excluding zero",56,0,count,re-tabulated from stored intervals
+county_above,Table 5(a),"county reference, intervals above zero",46,0,count,re-tabulated from stored intervals
+county_below,Table 5(a),"county reference, intervals below zero",10,0,count,re-tabulated from stored intervals
+county_width,Table 5(a),"county reference, median width",0.12,3,value,re-tabulated from stored intervals
+supported_excluded,Table 5(a),"supported-grid reference, intervals excluding zero",83,0,count,re-tabulated from stored intervals
+supported_above,Table 5(a),"supported-grid reference, intervals above zero",22,0,count,re-tabulated from stored intervals
+supported_below,Table 5(a),"supported-grid reference, intervals below zero",61,0,count,re-tabulated from stored intervals
+supported_width,Table 5(a),"supported-grid reference, median width",0.127,3,value,re-tabulated from stored intervals
+full_grid_excluded,Table 5(a),"full-grid reference, intervals excluding zero",0,0,count,re-tabulated from stored intervals
+full_grid_above,Table 5(a),"full-grid reference, intervals above zero",0,0,count,re-tabulated from stored intervals
+full_grid_below,Table 5(a),"full-grid reference, intervals below zero",0,0,count,re-tabulated from stored intervals
+full_grid_width,Table 5(a),"full-grid reference, median width",10.48,2,value,re-tabulated from stored intervals
+references_both,Table 5(b),"county against supported-grid reference, both",32,0,count,re-tabulated from stored intervals
+references_county_only,Table 5(b),"county against supported-grid reference, county only",24,0,count,re-tabulated from stored intervals
+references_supported_only,Table 5(b),"county against supported-grid reference, supported only",51,0,count,re-tabulated from stored intervals
+references_neither,Table 5(b),"county against supported-grid reference, neither",117,0,count,re-tabulated from stored intervals
+references_status_changed,Section S4.2,"county against supported-grid reference, status changed",75,0,count,re-tabulated from stored intervals
+references_net_change,Section S4.2,"county against supported-grid reference, net change",27,0,count,re-tabulated from stored intervals
+county_by_chain_width1,Table S20,"county reference, median width, chain 1",0.121,3,value,compared with stored summaries
+county_by_chain_width2,Table S20,"county reference, median width, chain 2",0.118,3,value,compared with stored summaries
+county_by_chain_excluded1,Table S20,"county reference, intervals excluding zero, chain 1",57,0,count,compared with stored summaries
+county_by_chain_excluded2,Table S20,"county reference, intervals excluding zero, chain 2",57,0,count,compared with stored summaries
+supported_by_chain_width1,Table S20,"supported reference, median width, chain 1",0.128,3,value,compared with stored summaries
+supported_by_chain_width2,Table S20,"supported reference, median width, chain 2",0.126,3,value,compared with stored summaries
+supported_by_chain_excluded1,Table S20,"supported reference, intervals excluding zero, chain 1",83,0,count,compared with stored summaries
+supported_by_chain_excluded2,Table S20,"supported reference, intervals excluding zero, chain 2",83,0,count,compared with stored summaries
+full_grid_by_chain_width1,Table S20,"full grid reference, median width, chain 1",10.68,2,value,compared with stored summaries
+full_grid_by_chain_width2,Table S20,"full grid reference, median width, chain 2",10.3,2,value,compared with stored summaries
+full_grid_by_chain_excluded1,Table S20,"full grid reference, intervals excluding zero, chain 1",0,0,count,compared with stored summaries
+full_grid_by_chain_excluded2,Table S20,"full grid reference, intervals excluding zero, chain 2",0,0,count,compared with stored summaries
+filter_0.05_5_points,Table 4(d),"at least 5 counties within 0.05, points",196,0,count,re-tabulated from stored intervals
+filter_0.05_5_excluded,Table 4(d),"at least 5 counties within 0.05, excluded",74,0,count,re-tabulated from stored intervals
+filter_0.05_5_percent,Table 4(d),"at least 5 counties within 0.05, percent",37.8,1,value,re-tabulated from stored intervals
+filter_0.05_10_points,Table 4(d),"at least 10 counties within 0.05, points",171,0,count,re-tabulated from stored intervals
+filter_0.05_10_excluded,Table 4(d),"at least 10 counties within 0.05, excluded",66,0,count,re-tabulated from stored intervals
+filter_0.05_10_percent,Table 4(d),"at least 10 counties within 0.05, percent",38.6,1,value,re-tabulated from stored intervals
+filter_0.075_5_points,Table 4(d),"at least 5 counties within 0.075, points",212,0,count,re-tabulated from stored intervals
+filter_0.075_5_excluded,Table 4(d),"at least 5 counties within 0.075, excluded",79,0,count,re-tabulated from stored intervals
+filter_0.075_5_percent,Table 4(d),"at least 5 counties within 0.075, percent",37.3,1,value,re-tabulated from stored intervals
+filter_0.075_10_points,Table 4(d),"at least 10 counties within 0.075, points",202,0,count,re-tabulated from stored intervals
+filter_0.075_10_excluded,Table 4(d),"at least 10 counties within 0.075, excluded",75,0,count,re-tabulated from stored intervals
+filter_0.075_10_percent,Table 4(d),"at least 10 counties within 0.075, percent",37.1,1,value,re-tabulated from stored intervals
+filter_0.10_5_points,Table 4(d),"at least 5 counties within 0.10, points",220,0,count,re-tabulated from stored intervals
+filter_0.10_5_excluded,Table 4(d),"at least 5 counties within 0.10, excluded",82,0,count,re-tabulated from stored intervals
+filter_0.10_5_percent,Table 4(d),"at least 5 counties within 0.10, percent",37.3,1,value,re-tabulated from stored intervals
+filter_0.10_10_points,Table 4(d),"at least 10 counties within 0.10, points",213,0,count,re-tabulated from stored intervals
+filter_0.10_10_excluded,Table 4(d),"at least 10 counties within 0.10, excluded",80,0,count,re-tabulated from stored intervals
+filter_0.10_10_percent,Table 4(d),"at least 10 counties within 0.10, percent",37.6,1,value,re-tabulated from stored intervals
+precision_both,Table S29(b),"main against unequal-precision fit, same reference, both",72,0,count,re-tabulated from stored intervals
+precision_main_only,Table S29(b),"main against unequal-precision fit, same reference, main only",11,0,count,re-tabulated from stored intervals
+precision_unequal_only,Table S29(b),"main against unequal-precision fit, same reference, unequal only",7,0,count,re-tabulated from stored intervals
+precision_status_changed,Section S5.1,"main against unequal-precision fit, same reference, status changed",18,0,count,re-tabulated from stored intervals
+unequal_precision_excluded,Table S29(b),"unequal precision, intervals excluding zero",79,0,count,re-tabulated from stored intervals
+unequal_precision_above,Table S29(b),"unequal precision, intervals above zero",26,0,count,re-tabulated from stored intervals
+unequal_precision_below,Table S29(b),"unequal precision, intervals below zero",53,0,count,re-tabulated from stored intervals
+precision_surface_correlation,Table S29(b),"surfaces of the main and unequal-precision fits, correlation",0.981,3,value,re-tabulated from stored intervals
+precision_surface_sd_ratio,Table S29(b),"surfaces of the main and unequal-precision fits, sd ratio",0.888,3,value,re-tabulated from stored intervals
+precision_surface_largest_standardised_main,Table S29(b),"surfaces of the main and unequal-precision fits, largest standardised main",3.39,2,value,re-tabulated from stored intervals
+precision_surface_largest_standardised_unequal,Table S29(b),"surfaces of the main and unequal-precision fits, largest standardised unequal",3.19,2,value,re-tabulated from stored intervals
+precision_surface_largest_change,Table S29(b),"surfaces of the main and unequal-precision fits, largest change",0.06,3,value,re-tabulated from stored intervals
+unequal_ratio_mean,Table 4(b),"unequal precision, ratio of rate ratios, mean",0.91,2,value,compared with stored summaries
+unequal_ratio_lo,Table 4(b),"unequal precision, ratio of rate ratios, lo",0.84,2,value,compared with stored summaries
+unequal_ratio_hi,Table 4(b),"unequal precision, ratio of rate ratios, hi",0.99,2,value,compared with stored summaries
+unequal_contrast_quartiles_mean,Table S29(a),"unequal precision, contrast quartiles, mean",-0.0934,4,value,compared with stored summaries
+unequal_contrast_quartiles_median,Table S29(a),"unequal precision, contrast quartiles, median",-0.0926,4,value,compared with stored summaries
+unequal_contrast_quartiles_lo,Table S29(a),"unequal precision, contrast quartiles, lo",-0.1767,4,value,compared with stored summaries
+unequal_contrast_quartiles_hi,Table S29(a),"unequal precision, contrast quartiles, hi",-0.013,4,value,compared with stored summaries
+unequal_contrast_quartiles_ess1,Table S28,"unequal precision, contrast quartiles, ess1",18879,0,value,compared with stored summaries
+unequal_contrast_quartiles_ess2,Table S28,"unequal precision, contrast quartiles, ess2",17997,0,value,compared with stored summaries
+unequal_contrast_quartiles_split_rhat,Table S28,"unequal precision, contrast quartiles, split rhat",1.0001,4,value,compared with stored summaries
+unequal_contrast_quartiles_probability_negative,Table S29(a),"unequal precision, contrast quartiles, probability negative",0.9884,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_mean,Table S29(a),"unequal precision, contrast grid nearest quartiles, mean",-0.0836,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_median,Table S29(a),"unequal precision, contrast grid nearest quartiles, median",-0.0829,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_lo,Table S29(a),"unequal precision, contrast grid nearest quartiles, lo",-0.1641,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_hi,Table S29(a),"unequal precision, contrast grid nearest quartiles, hi",-0.0065,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_ess1,Table S28,"unequal precision, contrast grid nearest quartiles, ess1",21794,0,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_ess2,Table S28,"unequal precision, contrast grid nearest quartiles, ess2",18781,0,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_split_rhat,Table S28,"unequal precision, contrast grid nearest quartiles, split rhat",1.0001,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_quartiles_probability_negative,Table S29(a),"unequal precision, contrast grid nearest quartiles, probability negative",0.9829,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_mean,Table S29(a),"unequal precision, contrast grid nearest 10th 90th, mean",-0.2803,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_median,Table S29(a),"unequal precision, contrast grid nearest 10th 90th, median",-0.2784,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_lo,Table S29(a),"unequal precision, contrast grid nearest 10th 90th, lo",-0.456,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_hi,Table S29(a),"unequal precision, contrast grid nearest 10th 90th, hi",-0.1145,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_ess1,Table S28,"unequal precision, contrast grid nearest 10th 90th, ess1",4827,0,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_ess2,Table S28,"unequal precision, contrast grid nearest 10th 90th, ess2",5141,0,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_split_rhat,Table S28,"unequal precision, contrast grid nearest 10th 90th, split rhat",1.0002,4,value,compared with stored summaries
+unequal_contrast_grid_nearest_10th_90th_probability_negative,Table S29(a),"unequal precision, contrast grid nearest 10th 90th, probability negative",0.9996,4,value,compared with stored summaries
+unequal_spatial_var_median,Table S29(c),"unequal precision, spatial var, median",0.1773,4,value,compared with stored summaries
+unequal_spatial_var_lo,Table S29(c),"unequal precision, spatial var, lo",0.1436,4,value,compared with stored summaries
+unequal_spatial_var_hi,Table S29(c),"unequal precision, spatial var, hi",0.2281,4,value,compared with stored summaries
+unequal_spatial_var_ess1,Table S28,"unequal precision, spatial var, ess1",1300,0,value,compared with stored summaries
+unequal_spatial_var_ess2,Table S28,"unequal precision, spatial var, ess2",1325,0,value,compared with stored summaries
+unequal_spatial_var_split_rhat,Table S28,"unequal precision, spatial var, split rhat",1.0005,4,value,compared with stored summaries
+unequal_range_median,Table S29(c),"unequal precision, range, median",0.0219,4,value,compared with stored summaries
+unequal_range_lo,Table S29(c),"unequal precision, range, lo",0.0183,4,value,compared with stored summaries
+unequal_range_hi,Table S29(c),"unequal precision, range, hi",0.0271,4,value,compared with stored summaries
+unequal_range_ess1,Table S28,"unequal precision, range, ess1",1193,0,value,compared with stored summaries
+unequal_range_ess2,Table S28,"unequal precision, range, ess2",1219,0,value,compared with stored summaries
+unequal_range_split_rhat,Table S28,"unequal precision, range, split rhat",1.0008,4,value,compared with stored summaries
+unequal_interaction_smoothing_var_median,Table S29(c),"unequal precision, interaction smoothing var, median",0.0054,4,value,compared with stored summaries
+unequal_interaction_smoothing_var_lo,Table S29(c),"unequal precision, interaction smoothing var, lo",0.0014,4,value,compared with stored summaries
+unequal_interaction_smoothing_var_hi,Table S29(c),"unequal precision, interaction smoothing var, hi",0.0228,4,value,compared with stored summaries
+unequal_interaction_smoothing_var_ess1,Table S28,"unequal precision, interaction smoothing var, ess1",548,0,value,compared with stored summaries
+unequal_interaction_smoothing_var_ess2,Table S28,"unequal precision, interaction smoothing var, ess2",455,0,value,compared with stored summaries
+unequal_interaction_smoothing_var_split_rhat,Table S28,"unequal precision, interaction smoothing var, split rhat",1.0032,4,value,compared with stored summaries
+unequal_residual_var_median,Table S29(c),"unequal precision, residual var, median",0.0501,4,value,compared with stored summaries
+unequal_residual_var_lo,Table S29(c),"unequal precision, residual var, lo",0.0441,4,value,compared with stored summaries
+unequal_residual_var_hi,Table S29(c),"unequal precision, residual var, hi",0.0564,4,value,compared with stored summaries
+unequal_residual_var_ess1,Table S28,"unequal precision, residual var, ess1",2809,0,value,compared with stored summaries
+unequal_residual_var_ess2,Table S28,"unequal precision, residual var, ess2",3034,0,value,compared with stored summaries
+unequal_residual_var_split_rhat,Table S28,"unequal precision, residual var, split rhat",1.0001,4,value,compared with stored summaries
+unequal_surface_split_rhat,Table S28,"unequal precision, largest split R-hat of the surface",1.0011,4,value,compared with stored summaries
+surface_national_points,Table S34(a),"posterior mean surface of the two chains, poverty-uninsurance (F8), points",224,0,count,compared with stored summaries
+surface_national_correlation,Table S34(a),"posterior mean surface of the two chains, poverty-uninsurance (F8), correlation",0.9998,4,value,compared with stored summaries
+surface_national_largest_difference,Table S34(a),"posterior mean surface of the two chains, poverty-uninsurance (F8), largest difference",0.0063,4,value,compared with stored summaries
+surface_national_range,Table S34(a),"posterior mean surface of the two chains, poverty-uninsurance (F8), range",0.396,3,value,compared with stored summaries
+surface_national_dispensing_points,Table S34(a),"posterior mean surface of the two chains, dispensing-poverty (F10), points",207,0,count,compared with stored summaries
+surface_national_dispensing_correlation,Table S34(a),"posterior mean surface of the two chains, dispensing-poverty (F10), correlation",0.99999,5,value,compared with stored summaries
+surface_national_dispensing_largest_difference,Table S34(a),"posterior mean surface of the two chains, dispensing-poverty (F10), largest difference",0.0021,4,value,compared with stored summaries
+surface_national_dispensing_range,Table S34(a),"posterior mean surface of the two chains, dispensing-poverty (F10), range",0.258,3,value,compared with stored summaries
+surface_expansion_points,Table S34(a),"posterior mean surface of the two chains, expansion (F11), points",299,0,count,compared with stored summaries
+surface_expansion_correlation,Table S34(a),"posterior mean surface of the two chains, expansion (F11), correlation",0.9999,4,value,compared with stored summaries
+surface_expansion_largest_difference,Table S34(a),"posterior mean surface of the two chains, expansion (F11), largest difference",0.0045,4,value,compared with stored summaries
+surface_expansion_range,Table S34(a),"posterior mean surface of the two chains, expansion (F11), range",0.626,3,value,compared with stored summaries
+sim_thin_signal_bayes_bias,Table 3(a),"thin signal, Bayesian, bias",-0.102,3,value,recomputed from replicate scores
+sim_thin_signal_bayes_rmse,Table 3(a),"thin signal, Bayesian, rmse",0.116,3,value,recomputed from replicate scores
+sim_thin_signal_bayes_width,Table 3(a),"thin signal, Bayesian, width",0.21,2,value,recomputed from replicate scores
+sim_thin_signal_bayes_covers_truth,Table 3(a),"thin signal, Bayesian, covers truth",8,0,count,recomputed from replicate scores
+sim_thin_signal_bayes_excludes_zero,Table 3(a),"thin signal, Bayesian, excludes zero",17,0,count,recomputed from replicate scores
+sim_thin_signal_bayes_county_mean_rmse,Table 3(a),"thin signal, Bayesian, county mean rmse",0.102,3,value,recomputed from replicate scores
+sim_thin_signal_bayes_surface_rmse,Table 3(a),"thin signal, Bayesian, surface rmse",0.073,3,value,recomputed from replicate scores
+sim_thin_signal_gam_bias,Table 3(a),"thin signal, GAM (Vp), bias",-0.094,3,value,recomputed from replicate scores
+sim_thin_signal_gam_rmse,Table 3(a),"thin signal, GAM (Vp), rmse",0.114,3,value,recomputed from replicate scores
+sim_thin_signal_gam_width,Table 3(a),"thin signal, GAM (Vp), width",0.14,2,value,recomputed from replicate scores
+sim_thin_signal_gam_covers_truth,Table 3(a),"thin signal, GAM (Vp), covers truth",7,0,count,recomputed from replicate scores
+sim_thin_signal_gam_excludes_zero,Table 3(a),"thin signal, GAM (Vp), excludes zero",18,0,count,recomputed from replicate scores
+sim_thin_signal_gam_county_mean_rmse,Table 3(a),"thin signal, GAM (Vp), county mean rmse",0.103,3,value,recomputed from replicate scores
+sim_thin_signal_gam_surface_rmse,Table 3(a),"thin signal, GAM (Vp), surface rmse",0.077,3,value,recomputed from replicate scores
+sim_broad_signal_bayes_bias,Table 3(a),"broad signal, Bayesian, bias",0.006,3,value,recomputed from replicate scores
+sim_broad_signal_bayes_rmse,Table 3(a),"broad signal, Bayesian, rmse",0.07,3,value,recomputed from replicate scores
+sim_broad_signal_bayes_width,Table 3(a),"broad signal, Bayesian, width",0.33,2,value,recomputed from replicate scores
+sim_broad_signal_bayes_covers_truth,Table 3(a),"broad signal, Bayesian, covers truth",20,0,count,recomputed from replicate scores
+sim_broad_signal_bayes_excludes_zero,Table 3(a),"broad signal, Bayesian, excludes zero",18,0,count,recomputed from replicate scores
+sim_broad_signal_bayes_county_mean_rmse,Table 3(a),"broad signal, Bayesian, county mean rmse",0.095,3,value,recomputed from replicate scores
+sim_broad_signal_bayes_surface_rmse,Table 3(a),"broad signal, Bayesian, surface rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_signal_gam_bias,Table 3(a),"broad signal, GAM (Vp), bias",0.007,3,value,recomputed from replicate scores
+sim_broad_signal_gam_rmse,Table 3(a),"broad signal, GAM (Vp), rmse",0.078,3,value,recomputed from replicate scores
+sim_broad_signal_gam_width,Table 3(a),"broad signal, GAM (Vp), width",0.22,2,value,recomputed from replicate scores
+sim_broad_signal_gam_covers_truth,Table 3(a),"broad signal, GAM (Vp), covers truth",15,0,count,recomputed from replicate scores
+sim_broad_signal_gam_excludes_zero,Table 3(a),"broad signal, GAM (Vp), excludes zero",19,0,count,recomputed from replicate scores
+sim_broad_signal_gam_county_mean_rmse,Table 3(a),"broad signal, GAM (Vp), county mean rmse",0.097,3,value,recomputed from replicate scores
+sim_broad_signal_gam_surface_rmse,Table 3(a),"broad signal, GAM (Vp), surface rmse",0.022,3,value,recomputed from replicate scores
+sim_thin_null_bayes_bias,Table 3(a),"thin null, Bayesian, bias",0.002,3,value,recomputed from replicate scores
+sim_thin_null_bayes_rmse,Table 3(a),"thin null, Bayesian, rmse",0.039,3,value,recomputed from replicate scores
+sim_thin_null_bayes_width,Table 3(a),"thin null, Bayesian, width",0.18,2,value,recomputed from replicate scores
+sim_thin_null_bayes_covers_truth,Table 3(a),"thin null, Bayesian, covers truth",20,0,count,recomputed from replicate scores
+sim_thin_null_bayes_excludes_zero,Table 3(a),"thin null, Bayesian, excludes zero",0,0,count,recomputed from replicate scores
+sim_thin_null_bayes_county_mean_rmse,Table 3(a),"thin null, Bayesian, county mean rmse",0.093,3,value,recomputed from replicate scores
+sim_thin_null_bayes_surface_rmse,Table 3(a),"thin null, Bayesian, surface rmse",0.046,3,value,recomputed from replicate scores
+sim_thin_null_gam_bias,Table 3(a),"thin null, GAM (Vp), bias",0.015,3,value,recomputed from replicate scores
+sim_thin_null_gam_rmse,Table 3(a),"thin null, GAM (Vp), rmse",0.047,3,value,recomputed from replicate scores
+sim_thin_null_gam_width,Table 3(a),"thin null, GAM (Vp), width",0.12,2,value,recomputed from replicate scores
+sim_thin_null_gam_covers_truth,Table 3(a),"thin null, GAM (Vp), covers truth",16,0,count,recomputed from replicate scores
+sim_thin_null_gam_excludes_zero,Table 3(a),"thin null, GAM (Vp), excludes zero",4,0,count,recomputed from replicate scores
+sim_thin_null_gam_county_mean_rmse,Table 3(a),"thin null, GAM (Vp), county mean rmse",0.096,3,value,recomputed from replicate scores
+sim_thin_null_gam_surface_rmse,Table 3(a),"thin null, GAM (Vp), surface rmse",0.055,3,value,recomputed from replicate scores
+sim_broad_null_bayes_bias,Table 3(a),"broad null, Bayesian, bias",0.005,3,value,recomputed from replicate scores
+sim_broad_null_bayes_rmse,Table 3(a),"broad null, Bayesian, rmse",0.07,3,value,recomputed from replicate scores
+sim_broad_null_bayes_width,Table 3(a),"broad null, Bayesian, width",0.33,2,value,recomputed from replicate scores
+sim_broad_null_bayes_covers_truth,Table 3(a),"broad null, Bayesian, covers truth",20,0,count,recomputed from replicate scores
+sim_broad_null_bayes_excludes_zero,Table 3(a),"broad null, Bayesian, excludes zero",0,0,count,recomputed from replicate scores
+sim_broad_null_bayes_county_mean_rmse,Table 3(a),"broad null, Bayesian, county mean rmse",0.094,3,value,recomputed from replicate scores
+sim_broad_null_bayes_surface_rmse,Table 3(a),"broad null, Bayesian, surface rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_null_gam_bias,Table 3(a),"broad null, GAM (Vp), bias",0.006,3,value,recomputed from replicate scores
+sim_broad_null_gam_rmse,Table 3(a),"broad null, GAM (Vp), rmse",0.077,3,value,recomputed from replicate scores
+sim_broad_null_gam_width,Table 3(a),"broad null, GAM (Vp), width",0.22,2,value,recomputed from replicate scores
+sim_broad_null_gam_covers_truth,Table 3(a),"broad null, GAM (Vp), covers truth",15,0,count,recomputed from replicate scores
+sim_broad_null_gam_excludes_zero,Table 3(a),"broad null, GAM (Vp), excludes zero",5,0,count,recomputed from replicate scores
+sim_broad_null_gam_county_mean_rmse,Table 3(a),"broad null, GAM (Vp), county mean rmse",0.096,3,value,recomputed from replicate scores
+sim_broad_null_gam_surface_rmse,Table 3(a),"broad null, GAM (Vp), surface rmse",0.02,3,value,recomputed from replicate scores
+sim_thin_null_gam_vc_covers_truth,Table S10(b),"thin null, GAM (Vc), covers truth",17,0,count,recomputed from replicate scores
+sim_thin_null_gam_vc_excludes_zero,Table S10(b),"thin null, GAM (Vc), excludes zero",3,0,count,recomputed from replicate scores
+sim_thin_signal_gam_vc_covers_truth,Table S10(b),"thin signal, GAM (Vc), covers truth",9,0,count,recomputed from replicate scores
+sim_thin_signal_gam_vc_excludes_zero,Table S10(b),"thin signal, GAM (Vc), excludes zero",17,0,count,recomputed from replicate scores
+sim_broad_null_gam_vc_covers_truth,Table S10(b),"broad null, GAM (Vc), covers truth",16,0,count,recomputed from replicate scores
+sim_broad_null_gam_vc_excludes_zero,Table S10(b),"broad null, GAM (Vc), excludes zero",4,0,count,recomputed from replicate scores
+sim_broad_signal_gam_vc_covers_truth,Table S10(b),"broad signal, GAM (Vc), covers truth",16,0,count,recomputed from replicate scores
+sim_broad_signal_gam_vc_excludes_zero,Table S10(b),"broad signal, GAM (Vc), excludes zero",19,0,count,recomputed from replicate scores
+sim_change_thin_bayes_mean,Table 3(b),"thin support, change from null to signal, Bayesian",0.1459,4,value,recomputed from replicate scores
+sim_change_thin_bayes_mcse,Table 3(b),"thin support, change from null to signal, Bayesian, Monte Carlo error",0.0057,4,value,recomputed from replicate scores
+sim_change_thin_gam_mean,Table 3(b),"thin support, change from null to signal, GAM",0.141,4,value,recomputed from replicate scores
+sim_change_thin_gam_mcse,Table 3(b),"thin support, change from null to signal, GAM, Monte Carlo error",0.0086,4,value,recomputed from replicate scores
+sim_change_broad_bayes_mean,Table 3(b),"broad support, change from null to signal, Bayesian",0.251,4,value,recomputed from replicate scores
+sim_change_broad_bayes_mcse,Table 3(b),"broad support, change from null to signal, Bayesian, Monte Carlo error",0.0002,4,value,recomputed from replicate scores
+sim_change_broad_gam_mean,Table 3(b),"broad support, change from null to signal, GAM",0.2513,4,value,recomputed from replicate scores
+sim_change_broad_gam_mcse,Table 3(b),"broad support, change from null to signal, GAM, Monte Carlo error",0.0008,4,value,recomputed from replicate scores
+sim_thin_signal_supported_rmse,Table 3(c),"thin signal, supported reference, rmse",0.073,3,value,recomputed from replicate scores
+sim_thin_signal_supported_width,Table 3(c),"thin signal, supported reference, width",0.22,3,value,recomputed from replicate scores
+sim_thin_signal_supported_coverage,Table 3(c),"thin signal, supported reference, coverage",88.9,1,value,recomputed from replicate scores
+sim_thin_signal_supported_excluded,Table 3(c),"thin signal, supported reference, excluded",58.8,1,value,recomputed from replicate scores
+sim_thin_signal_supported_any_exclusion,Table 3(c),"thin signal, supported reference, any exclusion",19,0,count,recomputed from replicate scores
+sim_thin_signal_full_grid_rmse,Table 3(c),"thin signal, full grid reference, rmse",29.189,3,value,recomputed from replicate scores
+sim_thin_signal_full_grid_width,Table 3(c),"thin signal, full grid reference, width",68.729,3,value,recomputed from replicate scores
+sim_thin_signal_full_grid_coverage,Table 3(c),"thin signal, full grid reference, coverage",60.0,1,value,recomputed from replicate scores
+sim_thin_signal_full_grid_excluded,Table 3(c),"thin signal, full grid reference, excluded",85.0,1,value,recomputed from replicate scores
+sim_thin_signal_full_grid_any_exclusion,Table 3(c),"thin signal, full grid reference, any exclusion",17,0,count,recomputed from replicate scores
+sim_broad_signal_supported_rmse,Table 3(c),"broad signal, supported reference, rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_signal_supported_width,Table 3(c),"broad signal, supported reference, width",0.132,3,value,recomputed from replicate scores
+sim_broad_signal_supported_coverage,Table 3(c),"broad signal, supported reference, coverage",99.6,1,value,recomputed from replicate scores
+sim_broad_signal_supported_excluded,Table 3(c),"broad signal, supported reference, excluded",40.7,1,value,recomputed from replicate scores
+sim_broad_signal_supported_any_exclusion,Table 3(c),"broad signal, supported reference, any exclusion",20,0,count,recomputed from replicate scores
+sim_broad_signal_full_grid_rmse,Table 3(c),"broad signal, full grid reference, rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_signal_full_grid_width,Table 3(c),"broad signal, full grid reference, width",0.133,3,value,recomputed from replicate scores
+sim_broad_signal_full_grid_coverage,Table 3(c),"broad signal, full grid reference, coverage",99.6,1,value,recomputed from replicate scores
+sim_broad_signal_full_grid_excluded,Table 3(c),"broad signal, full grid reference, excluded",41.6,1,value,recomputed from replicate scores
+sim_broad_signal_full_grid_any_exclusion,Table 3(c),"broad signal, full grid reference, any exclusion",20,0,count,recomputed from replicate scores
+sim_thin_null_supported_rmse,Table 3(c),"thin null, supported reference, rmse",0.046,3,value,recomputed from replicate scores
+sim_thin_null_supported_width,Table 3(c),"thin null, supported reference, width",0.2,3,value,recomputed from replicate scores
+sim_thin_null_supported_coverage,Table 3(c),"thin null, supported reference, coverage",100,1,value,recomputed from replicate scores
+sim_thin_null_supported_excluded,Table 3(c),"thin null, supported reference, excluded",0,1,value,recomputed from replicate scores
+sim_thin_null_supported_any_exclusion,Table 3(c),"thin null, supported reference, any exclusion",0,0,count,recomputed from replicate scores
+sim_thin_null_full_grid_rmse,Table 3(c),"thin null, full grid reference, rmse",11.806,3,value,recomputed from replicate scores
+sim_thin_null_full_grid_width,Table 3(c),"thin null, full grid reference, width",64.897,3,value,recomputed from replicate scores
+sim_thin_null_full_grid_coverage,Table 3(c),"thin null, full grid reference, coverage",100,1,value,recomputed from replicate scores
+sim_thin_null_full_grid_excluded,Table 3(c),"thin null, full grid reference, excluded",0,1,value,recomputed from replicate scores
+sim_thin_null_full_grid_any_exclusion,Table 3(c),"thin null, full grid reference, any exclusion",0,0,count,recomputed from replicate scores
+sim_broad_null_supported_rmse,Table 3(c),"broad null, supported reference, rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_null_supported_width,Table 3(c),"broad null, supported reference, width",0.131,3,value,recomputed from replicate scores
+sim_broad_null_supported_coverage,Table 3(c),"broad null, supported reference, coverage",99.8,1,value,recomputed from replicate scores
+sim_broad_null_supported_excluded,Table 3(c),"broad null, supported reference, excluded",0.2,1,value,recomputed from replicate scores
+sim_broad_null_supported_any_exclusion,Table 3(c),"broad null, supported reference, any exclusion",1,0,count,recomputed from replicate scores
+sim_broad_null_full_grid_rmse,Table 3(c),"broad null, full grid reference, rmse",0.023,3,value,recomputed from replicate scores
+sim_broad_null_full_grid_width,Table 3(c),"broad null, full grid reference, width",0.133,3,value,recomputed from replicate scores
+sim_broad_null_full_grid_coverage,Table 3(c),"broad null, full grid reference, coverage",99.8,1,value,recomputed from replicate scores
+sim_broad_null_full_grid_excluded,Table 3(c),"broad null, full grid reference, excluded",0.2,1,value,recomputed from replicate scores
+sim_broad_null_full_grid_any_exclusion,Table 3(c),"broad null, full grid reference, any exclusion",2,0,count,recomputed from replicate scores
+sim_broad_signal_full_grid_rmse_4dp,Table S14(a),"broad signal, full grid reference, rmse to four decimals",0.0235,4,value,recomputed from replicate scores
+sim_broad_signal_supported_rmse_4dp,Table S14(a),"broad signal, supported reference, rmse to four decimals",0.0234,4,value,recomputed from replicate scores

@@ -1,0 +1,5 @@
+software,version_used,used_for,needed_for_check_and_toy
+R,4.4.0,Bayesian fits and simulation GAMs (Linux; OpenBLAS 0.3.23 running one thread),yes (4.2 or later)
+R,4.5.2,pair screens; joint GAMs; summaries; checks; figures (Windows),no
+mgcv,1.9-3,all reported GAM tables; scripts 03 04 07 08 09 10,no
+sf,1.1.0,maps in Figures 1 2 6 7; script 10,no

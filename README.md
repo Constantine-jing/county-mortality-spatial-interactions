@@ -1,0 +1,119 @@
+# Poverty, uninsurance and deaths involving drug poisoning in US counties
+
+Code for
+
+> Mengyan Jing and Sounak Chakraborty. "Poverty, uninsurance and deaths involving drug poisoning in US counties: a support-aware spatial analysis." Manuscript, 2026.
+
+The model is a Bayesian spatial additive model for log county mortality rates with smooth main effects and one interaction. The model uses all included counties. We display the fitted interaction at supported covariate combinations and compare three reference levels for the same fit.
+
+## Three ways to run the code
+
+Install [R](https://cran.r-project.org) 4.2 or later, open a terminal in this folder and run one of these commands. The first two use base R, need no downloads and no county data.
+
+```sh
+Rscript --vanilla run.R check       # the main reported results, from saved outputs: a few seconds
+Rscript --vanilla run.R toy         # a short model fit on synthetic data: about half a minute
+Rscript --vanilla run.R preflight   # what the full study needs and what is present: fits nothing
+```
+
+In RStudio, set the working directory to this folder and run `source("examples/toy.R")`.
+
+**`check`** compares 381 quantities with `config/published_values.csv`. Of these, 142 are calculated from saved scalar posterior draws, 114 from simulation scores, 49 from interval summaries and 76 by comparison with stored summaries. Look for fitted rate ratios of 1.30 and 1.17 and 75 changed classifications among 224 points. The check writes `output/check/quick_check.csv` and returns a nonzero exit code on disagreement. It does not refit the study models.
+
+**`toy`** simulates 120 sites with a known interaction and fits the model with the code used for the paper. It prints both rate ratios and the four-corner contrast. `output/toy/toy_references.png` shows the same fit under two reference levels, and `output/toy/toy_results.csv` gives the numbers. The chains are short and the data invented, so the output illustrates the method only.
+
+**`preflight`** checks the required R files, the eight saved inputs and the benchmark table. It also lists selected prerequisites for the full study. Missing county downloads and optional packages are expected on a first run. A stage marked `present` still requires the remaining steps described in its script.
+
+## Files
+
+| Path | Content |
+|---|---|
+| `run.R` | Entry point for the three commands |
+| `examples/toy.R` | The synthetic example |
+| `R/` | Spline bases, interaction, penalties, sampler, support region, diagnostics, GAM and simulation functions |
+| `scripts/` | The stages of the full study, numbered in order |
+| `config/` | Model settings and seeds, data sources, software versions, reference values |
+| `inputs/` | Saved results for `check`: draws of scalar quantities, summaries at grid points, scores by simulation replicate |
+| `results.csv` | For every table and figure: script, output file and what has been verified |
+
+Generated files go to `output/`, county data to `data/`. Git ignores both folders.
+
+## Full study
+
+Run the scripts from this folder in the order shown. None of them starts another, and no script overwrites a fitted model. `results.csv` says which tables each one produces.
+
+1. Download the data described in [`config/data_sources.md`](config/data_sources.md).
+2. Install `mgcv` 1.9-3 for the GAMs and `sf` for the maps. [`config/software.csv`](config/software.csv) lists the versions used.
+3. Run the stages below. Commands for a single chain, segment, task or replicate are examples. Complete every required run for a stage before moving on. The full study requires substantial computing time.
+
+```sh
+Rscript --vanilla scripts/01_county_samples.R                        # three county samples
+Rscript --vanilla scripts/02_knots_and_support.R national            # also: pilot, expansion
+Rscript --vanilla scripts/03_gam_models.R fit pilot
+Rscript --vanilla scripts/03_gam_models.R fit national
+Rscript --vanilla scripts/03_gam_models.R tables
+Rscript --vanilla scripts/04_sampling_variances.R
+Rscript --vanilla scripts/05_fit.R national 1                        # EXPENSIVE: one chain; repeat for chain 2 and each fit below
+Rscript --vanilla scripts/06_summarise_fit.R national                # repeat for each fit
+Rscript --vanilla scripts/07_gam_surface_comparison.R
+Rscript --vanilla scripts/08_residual_diagnostics.R
+Rscript --vanilla scripts/09_simulation.R responses
+Rscript --vanilla scripts/09_simulation.R bayes 1                    # EXPENSIVE: tasks 1 to 160
+Rscript --vanilla scripts/09_simulation.R gam 1                      # replicates 1 to 20
+Rscript --vanilla scripts/09_simulation.R score
+Rscript --vanilla scripts/10_figures.R
+Rscript --vanilla scripts/11_quick_check_inputs.R                    # writes rebuilt files to output/inputs/
+Rscript --vanilla scripts/12_sampler_validation.R                    # needs no data; about a minute
+```
+
+Compare the regenerated files in `output/inputs/` with `inputs/` before replacing any saved results.
+
+The Bayesian fits ran on a Linux cluster (AMD EPYC 7713, R 4.4.0, one computing thread). Each fit has two chains, and the first 4,000 iterations of each chain are discarded.
+
+| Fit | Counties | Iterations per chain | Seeds | Recorded time per chain |
+|---|---|---|---|---|
+| `pilot_first_run` (F4) | 468 | 40,000 | 1, 2 | 1.0 h |
+| `pilot` (F5) | 468 | 60,000 | 3, 4 | 1.6 h |
+| `expansion` (F11) | 1,124 | 40,000 | 1, 2 | 6.3 h |
+| `national` (F8) | 2,332 | 40,000 | 1, 2 | 30 and 35 h |
+| `national_dispensing` (F10) | 2,332 | 60,000 in four segments | 1, 2 | 58 and 54 h |
+| `national_unequal_precision` | 2,332 | 40,000 | 1, 2 | 32 h |
+| Simulation, one of 160 chains | 468 | 40,000 | in `config/simulation.R` | 52 to 70 min |
+
+`national_dispensing` takes the segment as a third argument: `scripts/05_fit.R national_dispensing 1 1`, then `1 2`, `1 3` and `1 4`. Each segment continues the previous one exactly. The recorded peak memory was about 3 GB per segment and 4.5 GB for a 40,000-iteration national chain. A saved national chain needs about 0.2 GB on disk. Fitting the GAMs takes about six minutes in total on a desktop computer.
+
+To see that a fit runs on your machine, shorten it and give it a folder of its own:
+
+```sh
+Rscript --vanilla scripts/05_fit.R pilot 1 iterations=20 burn=10 out=output/trial
+```
+
+## Notation
+
+| Code | Paper |
+|---|---|
+| `residual_var`, `spatial_var`, `range` | σ², τ², ρ |
+| `smooth[, "interaction"]` | τ²ₛ,ᵤᵥ, the interaction smoothing variance |
+| pair `c(2, 3)` / `c(1, 2)` | poverty × uninsurance / dispensing × poverty |
+| corners `a`, `b`, `c`, `d` | (low, low), (high, low), (low, high), (high, high) |
+| `county`, `supported`, `full_grid` | the reference levels of *q*, *g*ₛ and *g*_G |
+
+The four-corner contrast is *q*(a) − *q*(b) − *q*(c) + *q*(d). Its exponential is the ratio of two rate ratios. The paper reports the exponential of the posterior mean contrast (0.902), which differs slightly from the posterior median of the ratio (0.903).
+
+## Data
+
+All sources are public, but this repository contains no county records. CDC WONDER data are subject to [data use restrictions](https://wonder.cdc.gov/mcd-icd10-expanded.html) that each user accepts when querying, so you need to download them yourself. WONDER is updated over time. A later query can return different counts.
+
+## Limitations
+
+- `check` recalculates results from saved draws and scores. It does not refit a model. The draws of the unequal-precision fit are not included, so its estimates are compared with stored summaries.
+- The fast check uses the existing study fits. Only the toy command fits a model among the three entry points above. `results.csv` records what was recalculated, from which files.
+- A refit can differ in the last digits between processors and linear algebra libraries.
+- The script for the additional knot search of the expansion was not kept. `scripts/02_knots_and_support.R` checks the chosen knots.
+- The first pair screen in July 2026 did not record its software versions, and its spatial GAM for dispensing and poverty was not kept. Both were refitted in November 2026 with the versions listed.
+- The scripts omit Table S8, the Pareto and dependence-adjusted effective sample size diagnostics in Table S19(b), and rank-normalised diagnostics in Table S28. See `results.csv` for other partial coverage.
+- The associations are between counties and cannot be read as effects on individuals.
+
+## Citation and licence
+
+Please cite the paper above. The authors have not yet chosen a licence for this code.
