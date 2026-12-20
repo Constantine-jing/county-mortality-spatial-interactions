@@ -5,6 +5,7 @@
 ##   contrasts.csv      four-corner contrasts and ratios of rate ratios     (Tables 4b-c, S18, S28, S29a, S30a, S31, S34b)
 ##   rate_ratios.csv    rate ratios for higher versus lower first covariate (Table S19a)
 ##   prior_scale.csv    contrast under other smoothing-prior scales         (Table S19b)
+##   smoothing_thirds.csv  SD of the contrast by thirds of the interaction smoothing variance (Section S5.1)
 ##   corners.csv        location and local support of the corners           (Tables S7, S17)
 ##   references.csv     the three reference levels, pooled and by chain     (Tables 5a, S20, S33)
 ##   agreement.csv      classification under two reference levels           (Table 5b)
@@ -75,10 +76,19 @@ table_out(do.call(rbind, lapply(names(L), function(k) {
 
 cr <- corners(L$quartiles$u, L$quartiles$v)
 near <- function(r) nearby_count(xu, xv, cr$u, cr$v, r)
+## distance from each corner to the edge of the hull and of the percentile box, scaled covariates
+box <- c(stats::quantile(xu, SUPPORT_PERCENTILES), stats::quantile(xv, SUPPORT_PERCENTILES))
+hull <- grDevices::chull(xu, xv)
+hull <- cbind(xu[hull], xv[hull], xu[c(hull[-1], hull[1])], xv[c(hull[-1], hull[1])])       # one row per edge
+to_hull <- function(p) min(apply(hull, 1, function(e) {
+  t <- min(max(sum((p - e[1:2]) * (e[3:4] - e[1:2])) / sum((e[3:4] - e[1:2])^2), 0), 1)
+  sqrt(sum((p - e[1:2] - t * (e[3:4] - e[1:2]))^2))
+}))
 table_out(data.frame(corner = cr$corner, weight = CONTRAST, u = to_original(data, pair[1], cr$u),
     v = to_original(data, pair[2], cr$v), u_scaled = cr$u, v_scaled = cr$v,
     supported = in_support(xu, xv, cr$u, cr$v), within_0.05 = near(0.05), within_0.075 = near(0.075),
-    within_0.10 = near(0.10)), "corners")
+    within_0.10 = near(0.10), distance_to_hull = apply(cbind(cr$u, cr$v), 1, to_hull),
+    distance_to_box = pmin(cr$u - box[1], box[2] - cr$u, cr$v - box[3], box[4] - cr$v)), "corners")
 
 ## ---- rate ratios, high versus low u, at low and high v. The main effect of u is included;
 ## location and the other covariates are fixed, so every other term cancels.
@@ -111,15 +121,26 @@ weighted_quantile <- function(x, w, p) {
   w <- w[o]
   stats::approx(cumsum(w) - w / 2, x, xout = p, rule = 2)$y
 }
+## ESS of the weighted mean: its weighted variance over the squared jackknife standard error,
+## leaving out one of 20 contiguous blocks per chain at a time
+block <- unlist(lapply(seq_along(chains), function(k) 20L * (k - 1L) + ceiling(20 * seq_len(n_each) / n_each)))
 table_out(do.call(rbind, lapply(c(b0 / 1.5, b0, 1.5 * b0), function(b) {
   l <- log(b / b0) - (b - b0) / v
   w <- exp(l - max(l))
   w <- w / sum(w)
   q <- weighted_quantile(d, w, c(0.025, 0.975))
+  jack <- vapply(unique(block), function(g) sum((w * d)[block != g]) / sum(w[block != g]), 0)
   data.frame(prior_scale = b, mean = sum(w * d), ratio = exp(sum(w * d)), ratio_lo = exp(q[1]),
       ratio_hi = exp(q[2]), probability_negative = sum(w * (d < 0)), largest_weight = max(w),
-      kish_ess = 1 / sum(w^2))
+      kish_ess = 1 / sum(w^2), jackknife_ess = sum(w * (d - sum(w * d))^2) /
+      ((length(jack) - 1) / length(jack) * sum((jack - mean(jack))^2)))
 })), "prior_scale")
+
+## ---- SD of the contrast within thirds of the pooled draws, ordered by the interaction smoothing variance
+third <- cut(v, stats::quantile(v, c(0, 1 / 3, 2 / 3, 1)), include.lowest = TRUE, labels = c("low", "middle", "high"))
+table_out(data.frame(third = c("low", "middle", "high"), draws = as.integer(table(third)),
+    smoothing_var_from = tapply(v, third, min), smoothing_var_to = tapply(v, third, max),
+    sd_contrast = tapply(d, third, stats::sd), row.names = NULL), "smoothing_thirds")
 
 ## ---- surface under the three references
 pts <- ops$grid[S, ]
@@ -235,7 +256,6 @@ table_out(main, "main_effects")
 b_mean <- Reduce(`+`, lapply(chains, function(z) z$spatial_effect$sum)) /
     sum(vapply(chains, function(z) z$spatial_effect$n, 0))
 q_bar <- drop(model$H[, ic] %*% colMeans(pooled))
-box <- c(stats::quantile(xu, SUPPORT_PERCENTILES), stats::quantile(xv, SUPPORT_PERCENTILES))
 table_out(data.frame(fips = data$county$fips, spatial_effect = b_mean - mean(b_mean),
     interaction = q_bar - sum(centre$supported * colMeans(pooled)),
     inside_support = xu >= box[1] & xu <= box[2] & xv >= box[3] & xv <= box[4]), "counties")

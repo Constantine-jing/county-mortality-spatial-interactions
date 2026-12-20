@@ -5,7 +5,8 @@
 ## tolerance 1e-7). The national vector has the largest total among ten candidates with, in
 ## addition, every condition number below 1e5. The pilot vector was chosen by judgement after
 ## finding the largest admissible number for uninsurance. The script of the additional search
-## made for the expansion was not kept, so this one only checks that choice.
+## made for the expansion was not kept, so this one only checks that choice. For every sample it
+## also gives the largest total number of knots under the national criteria (seconds).
 source(file.path("R", "setup.R"))
 s <- positional()
 if (length(s) != 1 || !s %in% names(SAMPLES)) stop("samples: ", paste(names(SAMPLES), collapse = ", "),
@@ -51,6 +52,20 @@ if (s == "national") {
   say("largest admissible candidate: %s", best)
   stopifnot(best == paste(fit$settings$knots, collapse = " "))
 }
+## wider search: the largest total over all vectors with 4 to 20 knots per covariate, under the
+## national criteria. A pair design depends on two knot numbers only, so 6 x 17^2 designs suffice.
+Ms <- 4:20
+W <- lapply(1:4, function(j) lapply(Ms, function(M) knots_at(j, M)))
+ok <- lapply(seq_len(ncol(pairs)), function(k) outer(Ms, Ms, Vectorize(function(a, b) {
+  A <- cbind(1, W[[pairs[1, k]]][[a - 3L]], W[[pairs[2, k]]][[b - 3L]])
+  e <- svd(A, nu = 0, nv = 0)$d
+  qr(A)$rank == ncol(A) && max(e) / min(e) < 1e5
+})))
+vectors <- as.matrix(expand.grid(Ms, Ms, Ms, Ms))
+vectors <- vectors[Reduce(`&`, lapply(seq_len(ncol(pairs)), function(k) ok[[k]][vectors[, pairs[, k]] - 3L])), ]
+say("\nwider search: %d of %d knot vectors admissible; largest total %d (%s); reported knots total %d",
+    nrow(vectors), 17^4, max(rowSums(vectors)), paste(vectors[which.max(rowSums(vectors)), ], collapse = ", "),
+    sum(fit$settings$knots))
 g <- evaluation_grid()
 model <- build_model(x, fit$settings)
 rank_at <- function(M) {

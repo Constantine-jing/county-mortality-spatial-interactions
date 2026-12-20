@@ -5,41 +5,43 @@ Table 3,Simulation results,simulation fits; inputs/simulation_*.csv,09_simulatio
 Table 4(a) (c) (d),"National estimates, contrasts and support filters",national chains,06_summarise_fit.R national,"output/summary/national: parameters, contrasts, filters",quick check; recomputed from the saved chains or models; not refitted
 Table 4(b),Ratio of rate ratios by model,national chains; GAMs,06_summarise_fit.R; 03_gam_models.R tables,contrasts.csv of both national fits; output/gam/contrasts.csv,quick check (Bayesian rows); recomputed from the saved chains or models; not refitted; unequal-precision row from a stored summary
 Table 5,Reference levels,national chains,06_summarise_fit.R national,"output/summary/national: references, agreement",quick check; recomputed from the saved chains or models; not refitted
-Figure 1,County inclusion,downloads; boundaries,10_figures.R 1,output/figures/figure_1.pdf,redrawn; matches the manuscript figure
-Figure 2,Map and distribution of rates,downloads; boundaries,10_figures.R 2,output/figures/figure_2a.pdf; figure_2b.pdf,redrawn; matches the manuscript figure
-Figure 3,Support region,downloads,10_figures.R 3,output/figures/figure_3.pdf,redrawn; matches the manuscript figure
-Figure 4,National main effects,national chains; GAM,10_figures.R 4,output/figures/figure_4.pdf,redrawn from the saved chains; matches the manuscript figure
-Figure 5,Interaction surface and local support,national chains,10_figures.R 5,output/figures/figure_5a.pdf; figure_5b.pdf,redrawn from the saved chains; matches the manuscript figure
-Figures 6 and 7,Maps of the fitted effects,national chains; boundaries,10_figures.R 6 7,output/figures/figure_6.pdf; figure_7.pdf,redrawn from the saved chains; matches the manuscript figure
-Table S1,"Knots, ranks and support",downloads,02_knots_and_support.R,printed,recomputed; the wider search for the maximum total was not scripted
+Figure 1,County inclusion,downloads; boundaries,10_figures.R 1,output/figures/figure_1.pdf,"redrawn from the county sample; class counts 2,332 / 655 / 109 / 9 / 4 recomputed; same drawing operations as the revised manuscript figure"
+Figure 2,Map and distribution of rates,downloads; boundaries,10_figures.R 2,output/figures/figure_2a.pdf; figure_2b.pdf,"redrawn from the county sample; rates, colour classes and the 36 histogram bins recomputed; same drawing operations as the revised manuscript figure"
+Figure 3,Support region,downloads,10_figures.R 3,output/figures/figure_3.pdf,redrawn from the county sample; 224 retained and 676 excluded grid points recomputed; same drawing operations as the revised manuscript figure
+Figure 4,National main effects,national chains; GAM,10_figures.R 4,output/figures/figure_4.pdf,"redrawn from the saved chains and the saved GAM, not refitted; curves recomputed from the chains; both sets of curves centred over the same 101 grid values; same drawing operations as the revised manuscript figure"
+Figure 5,Interaction surface and local support,national chains,10_figures.R 5,output/figures/figure_5a.pdf; figure_5b.pdf,"redrawn from the saved chains; 224 points, 83 exclusions and the two marked points recomputed from the chains; pixel-identical to the revised manuscript figure at 200 dpi"
+Figures 6 and 7,Maps of the fitted effects,national chains; boundaries,10_figures.R 6 7,output/figures/figure_6.pdf; figure_7.pdf,redrawn from the saved chains; county values recomputed from the chains; 102 counties beyond the colour limits of Figure 6; 84 analysed counties outside the reporting region in Figure 7; same drawing operations as the revised manuscript figures
+Table S1,"Knots, ranks and support",downloads,02_knots_and_support.R,printed,recomputed; includes the wider search for the maximum total
 Table S2,Selection of the samples,downloads,01_county_samples.R,data/counties/*_selection.csv,rebuilt from the downloads
 Table S3,Covariate ranges and survey error,downloads,01_county_samples.R,printed,rebuilt from the downloads
-Table S4,Coordinate scales,downloads,01_county_samples.R,printed,rebuilt from the downloads; the row with Alaska and Hawaii is not scripted
+Table S4,Coordinate scales,downloads,01_county_samples.R,printed,rebuilt from the downloads; includes the row with Alaska and Hawaii
 Tables S5 and S6,Pair screens and joint GAMs,GAMs,03_gam_models.R fit; tables,output/gam/screen.csv; joint.csv,recomputed from the saved chains or models; not refitted
-Table S7,Pilot comparison levels,downloads,06_summarise_fit.R pilot; 09_simulation.R responses,output/summary/pilot/corners.csv,levels recomputed
-Table S8,Support under four transformations,downloads,,,not scripted
+Table S7,Pilot comparison levels,downloads,06_summarise_fit.R pilot; 09_simulation.R design,output/summary/pilot/corners.csv; output/simulation/design_corners.csv,levels and counts of nearby counties recomputed on both scales
+Table S8,Support and knot spacing under four transformations,downloads,09_simulation.R design,output/simulation/table_support_and_knots.csv,recomputed from the pilot covariates; the 24 reported cells agree; cells shown as dashes are not calculated
 Table S9,Specification of the simulation GAM,,config/simulation.R,,settings
 Table S10,"Simulation, contrast",simulation fits,09_simulation.R score,output/simulation/table_contrasts.csv,quick check; recomputed from saved replicate scores; not refitted
 Table S11,"Simulation, paired differences",simulation fits,09_simulation.R score,output/simulation/table_paired_differences.csv,recomputed from saved replicate scores; not refitted
 Table S12,"Simulation, change from null to signal",simulation fits,09_simulation.R score,output/simulation/table_null_to_signal.csv,quick check; recomputed from saved replicate scores; not refitted
 Tables S13 to S15,"Simulation, fitted functions and reference levels",simulation fits,09_simulation.R score,output/simulation/table_fitted_functions.csv; table_reference_levels.csv,recomputed from saved replicate scores; not refitted
 Table S16,National models: parameters and ranks,national chains,06_summarise_fit.R national; national_dispensing,parameters.csv; diagnostics.csv,quick check (a); recomputed from the saved chains or models; not refitted
-Table S17,National corners and local support,downloads,06_summarise_fit.R national; national_dispensing,corners.csv,recomputed; distances to the edge are not scripted
+Table S17,National corners and local support,downloads,06_summarise_fit.R national; national_dispensing,corners.csv,recomputed; includes the distances to the edge
 Table S18,National four-corner contrasts,national chains,06_summarise_fit.R national; national_dispensing,contrasts.csv,quick check; recomputed from the saved chains or models; not refitted
-Table S19,Poverty rate ratios and prior sensitivity,national chains,06_summarise_fit.R national,rate_ratios.csv; prior_scale.csv,quick check; recomputed from the saved chains or models; not refitted; Pareto diagnostics and dependence-adjusted ESS not scripted
+Table S19,Poverty rate ratios and prior sensitivity,national chains,06_summarise_fit.R national,rate_ratios.csv; prior_scale.csv,quick check; recomputed from the saved chains or models; not refitted; Pareto shape estimates not scripted
 Table S20,Three reference levels by chain,national chains,06_summarise_fit.R national,references.csv,quick check; recomputed from the saved chains or models; not refitted
 Table S21,Dispensing-poverty exclusions,national dispensing chains,06_summarise_fit.R national_dispensing,surface.csv,recomputed point by point; grouping into regions by hand
 Table S22,Agreement with the GAM surfaces,national chains; GAMs,07_gam_surface_comparison.R,output/gam/surface_comparison.csv,recomputed from the saved chains or models; not refitted
 Table S23,GAM contrasts,GAMs,03_gam_models.R tables,output/gam/contrasts.csv,recomputed from the saved chains or models; not refitted
-Table S24 and Figure S2,Main effects under two references,national chains; GAM,06_summarise_fit.R national; 10_figures.R S2,main_effects.csv; output/figures/figure_S2.pdf,recomputed from the saved chains or models; not refitted
-Figure S1,Local support and uncertainty,national chains,10_figures.R S1,output/figures/figure_S1.pdf,redrawn from the saved chains; matches the manuscript figure
-Tables S25 to S27; Figures S3 and S4,Sampling variances and residuals,GAMs; national and pilot chains,08_residual_diagnostics.R; 10_figures.R S3 S4,output/residuals,recomputed from the saved chains or models; not refitted; simulated ranges agree to Monte Carlo error
+Table S24 and Figure S2,Main effects under two references,national chains; GAM,06_summarise_fit.R national; 10_figures.R S2,main_effects.csv; output/figures/figure_S2.pdf,recomputed from the saved chains or models; not refitted; figure pixel-identical to the revised manuscript figure at 200 dpi
+Figure S1,Local support and uncertainty,national chains,10_figures.R S1,output/figures/figure_S1.pdf,"redrawn from the saved chains; 83 crosses, 29 circles and the scale end 3.84 recomputed from the chains; same drawing operations as the revised manuscript figure"
+Tables S25 to S27; Figures S3 and S4,Sampling variances and residuals,GAMs; national and pilot chains,08_residual_diagnostics.R; 10_figures.R S3 S4,output/residuals,"recomputed from the saved chains or models; not refitted; simulated ranges agree to Monte Carlo error; Figure S4: same drawing operations as the revised manuscript figure; Figure S3: observed values equal, benchmark curves re-simulated and within 0.012 of the published ones"
 Table S28,"Convergence, unequal-precision fit",unequal-precision chains,06_summarise_fit.R national_unequal_precision,parameters.csv; contrasts.csv,"quick check, compared with a stored summary; rank-normalised diagnostics not scripted"
 Table S29,Constant against unequal precision,national and unequal-precision chains,06_summarise_fit.R for both fits,contrasts.csv; surface.csv,quick check; unequal-precision values from stored summaries
-Table S30,Pilot estimates,pilot chains,06_summarise_fit.R pilot; pilot_first_run,contrasts.csv; parameters.csv,recomputed from the saved chains or models; not refitted
+Table S30,Pilot estimates,pilot chains,06_summarise_fit.R pilot; pilot_first_run,contrasts.csv; parameters.csv; references.csv; diagnostics.csv,recomputed from the saved chains; not refitted; Monte Carlo standard errors recomputed
 Table S31,Expansion estimates,expansion chains,06_summarise_fit.R expansion,contrasts.csv; filters.csv,recomputed from the saved chains or models; not refitted
 Table S32,Settings of the fits,,config/settings.R,,settings
 Table S33,Full-grid centring,chains of each fit,06_summarise_fit.R,references.csv; diagnostics.csv,recomputed from the saved chains or models; not refitted
 Table S34,Convergence of the application fits,chains of each fit,06_summarise_fit.R,parameters.csv; contrasts.csv; diagnostics.csv,quick check (both national fits; surfaces of F8 F10 F11); recomputed from the saved chains or models; not refitted
-Figure S5,Traces,national and pilot chains,10_figures.R S5,output/figures/figure_S5a.pdf; figure_S5b.pdf,redrawn from the saved chains
+Figure S5,Traces,national and pilot chains,10_figures.R S5,output/figures/figure_S5a.pdf; figure_S5b.pdf,redrawn from the saved chains; every 20th retained draw; same drawing operations as the revised manuscript figure
 Section S1.4,Sampler validation,synthetic data,12_sampler_validation.R,printed,run for this release
+Section S3.1,Support of the comparison corners,downloads,09_simulation.R design,output/simulation/design_corners.csv,recomputed: the four corners and the four grid points nearest to each are supported on both scales
+Section S5.1,Contrast by thirds of the interaction smoothing variance,national chains,06_summarise_fit.R national,smoothing_thirds.csv,recomputed from the saved chains for the national fit; the unequal-precision values need that fit's chains

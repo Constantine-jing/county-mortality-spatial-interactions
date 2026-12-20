@@ -1,4 +1,5 @@
-## Paired simulation (Section 4; Tables 3 and S7, S10 to S15).
+## Paired simulation (Section 4; Tables 3 and S7, S8, S10 to S15).
+##   Rscript --vanilla scripts/09_simulation.R design                 support and knot spacing, corners (seconds)
 ##   Rscript --vanilla scripts/09_simulation.R responses              writes the 20 response pairs (seconds)
 ##   Rscript --vanilla scripts/09_simulation.R bayes <task>           one chain, task 1 to 160    EXPENSIVE
 ##   Rscript --vanilla scripts/09_simulation.R gam <replicate>        four GAM fits, replicate 1 to 20 (mgcv 1.9-3)
@@ -26,7 +27,49 @@ gam_of <- function(r, s, out = OUT) file.path(out, "gam",
 settings <- with_common(knots = C$knots, pair = POVERTY_UNINSURANCE, n_iter = C$n_iter,
     step_residual = C$step_residual)
 
-if (identical(a[1], "responses")) {
+if (identical(a[1], "design")) {
+  ## Table S8 and the corner check of Section S3.1. Thin = observed scale, broad = both covariates
+  ## ranked; the two middle columns rank one covariate only. A knot rectangle is the product of a
+  ## poverty and an uninsurance knot interval; intervals are closed on the right.
+  z <- design$scale
+  g <- evaluation_grid()
+  interval_of <- function(x, M) findInterval(x, ls_choose_knots_equal(x, M), rightmost.closed = TRUE,
+      left.open = TRUE)
+  one <- function(p, u, cr = NULL) {
+    J <- table(factor(interval_of(p, C$knots[2]), seq_len(C$knots[2] - 1L)),
+        factor(interval_of(u, C$knots[3]), seq_len(C$knots[3] - 1L)))
+    x <- c(supported_grid_points = sum(in_support(p, u, g[, "u"], g[, "v"])), occupied_rectangles = sum(J > 0))
+    if (is.null(cr)) return(c(x, rep(NA, 8)))            # not calculated for one ranked covariate
+    c(x, rectangles_with_5_counties = sum(J >= 5), largest_count = max(J),
+        poverty_intervals_under_5 = sum(rowSums(J) < 5), uninsurance_intervals_under_5 = sum(colSums(J) < 5),
+        poverty_intervals_spanned = diff(range(cr$u)) * (C$knots[2] - 1L),
+        uninsurance_intervals_spanned = diff(range(cr$v)) * (C$knots[3] - 1L),
+        counties_in_comparison_rectangle = sum(p >= min(cr$u) & p <= max(cr$u) & u >= min(cr$v) & u <= max(cr$v)),
+        spearman = stats::cor(p, u, method = "spearman"))
+  }
+  X <- z$thin$X
+  U <- z$broad$X
+  s8 <- cbind(thin = one(X[, 2], X[, 3], z$thin$corners), poverty_ranked = one(U[, 2], X[, 3]),
+      uninsurance_ranked = one(X[, 2], U[, 3]), broad = one(U[, 2], U[, 3], z$broad$corners))
+  s8 <- data.frame(quantity = rownames(s8), s8, row.names = NULL)
+  write_table(s8, file.path(OUT, "table_support_and_knots.csv"))
+  options(width = 200)
+  print(s8, digits = 3, row.names = FALSE)
+  ## the four corners and the four grid points nearest to each lie in the reporting region
+  cs <- do.call(rbind, lapply(names(z), function(k) {
+    cr <- z[[k]]$corners
+    A <- z[[k]]$X
+    data.frame(scale = k, corner = cr$corner, u = cr$u, v = cr$v,
+        supported = in_support(A[, 2], A[, 3], cr$u, cr$v),
+        four_nearest_grid_points_supported = vapply(1:4, function(i) all(z[[k]]$supported[order((g[, "u"] -
+        cr$u[i])^2 + (g[, "v"] - cr$v[i])^2)[1:4]]), TRUE),
+        counties_within_0.10 = nearby_count(A[, 2], A[, 3], cr$u, cr$v, 0.10))
+  }))
+  write_table(cs, file.path(OUT, "design_corners.csv"))
+  print(cs, digits = 6, row.names = FALSE)
+  stopifnot(cs$supported, cs$four_nearest_grid_points_supported)
+
+} else if (identical(a[1], "responses")) {
   save_new(lapply(C$replicates, function(r) simulate_responses(design, r)), responses_file)
   say("amplitude %.10f, intercept %.9f, true contrast %.2f; %d and %d supported points", design$amplitude,
       design$mu, C$true_contrast, sum(design$scale$thin$supported), sum(design$scale$broad$supported))
@@ -138,4 +181,5 @@ if (identical(a[1], "responses")) {
   write_table(simulation_paired_table(con), file.path(OUT, "table_paired_differences.csv"))
   write_table(simulation_function_table(con, sur), file.path(OUT, "table_fitted_functions.csv"))
   print(simulation_contrast_table(con), digits = 3, row.names = FALSE)
-} else stop("usage: scripts/09_simulation.R responses | bayes <task 1-160> | gam <replicate 1-20> | score", call. = FALSE)
+} else stop("usage: scripts/09_simulation.R design | responses | bayes <task 1-160> | gam <replicate 1-20> | score",
+    call. = FALSE)

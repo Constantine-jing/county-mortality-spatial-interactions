@@ -85,6 +85,8 @@ for (s in wanted) {
         before - nrow(x), nrow(x))
   }
   x <- x[order(x$fips), ]
+  ## national sample before Alaska and Hawaii leave: only to show their effect on the coordinate scale
+  if (s == "national") far <- x[!is.na(x$dispensing) & x$dispensing > 0, c("lon", "lat")]
   if (s == "national") x <- step(x, !x$state %in% c("AK", "HI"), "conterminous United States")
   x <- step(x, !is.na(x$dispensing), "dispensing rate available in at least one year")
   x <- step(x, x$dispensing > 0, "positive mean dispensing rate")
@@ -116,6 +118,12 @@ for (s in wanted) {
       apply(cbind(x$dispensing, raw[, -1]), 2, max)), collapse = "; "))
   say("coordinates: mean latitude %.3f, span %.3f degrees, scaled latitude 0 to %.3f", mean_lat, span,
       max(out$coords[, "lat"]))
+  if (s == "national") {
+    far <- cbind(far$lon * cos(mean(far$lat) * pi / 180), far$lat)
+    wide <- max(apply(far, 2, max) - apply(far, 2, min))
+    say("with Alaska and Hawaii (%d counties): mean latitude %.3f, span %.3f degrees, scaled latitude 0 to %.3f",
+        nrow(far), mean(far[, 2]), wide, diff(range(far[, 2])) / wide)
+  }
   if (s == "national") for (k in list(c("poverty", "S1701_C03_001"), c("uninsurance", "S2701_C05_001"),
       c("age65", "S0101_C02_030"))) {
     r <- margin(FILES[[k[1]]], k[2])

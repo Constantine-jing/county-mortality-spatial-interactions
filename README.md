@@ -57,16 +57,19 @@ Rscript --vanilla scripts/05_fit.R national 1                        # EXPENSIVE
 Rscript --vanilla scripts/06_summarise_fit.R national                # repeat for each fit
 Rscript --vanilla scripts/07_gam_surface_comparison.R
 Rscript --vanilla scripts/08_residual_diagnostics.R
+Rscript --vanilla scripts/09_simulation.R design                    # support and knot spacing (Table S8): seconds
 Rscript --vanilla scripts/09_simulation.R responses
 Rscript --vanilla scripts/09_simulation.R bayes 1                    # EXPENSIVE: tasks 1 to 160
 Rscript --vanilla scripts/09_simulation.R gam 1                      # replicates 1 to 20
 Rscript --vanilla scripts/09_simulation.R score
-Rscript --vanilla scripts/10_figures.R
+Rscript --vanilla scripts/10_figures.R                              # all figures, or for example: 5 S1
 Rscript --vanilla scripts/11_quick_check_inputs.R                    # writes rebuilt files to output/inputs/
 Rscript --vanilla scripts/12_sampler_validation.R                    # needs no data; about a minute
 ```
 
 Compare the regenerated files in `output/inputs/` with `inputs/` before replacing any saved results.
+
+The figures are drawn at their printed size in Arial. Add `font=<family>` to use another typeface; a wider one moves some keys. `results.csv` says what was compared with the manuscript figures.
 
 The Bayesian fits ran on a Linux cluster (AMD EPYC 7713, R 4.4.0, one computing thread). Each fit has two chains, and the first 4,000 iterations of each chain are discarded.
 
@@ -111,7 +114,7 @@ All sources are public, but this repository contains no county records. CDC WOND
 - A refit can differ in the last digits between processors and linear algebra libraries.
 - The script for the additional knot search of the expansion was not kept. `scripts/02_knots_and_support.R` checks the chosen knots.
 - The first pair screen in July 2026 did not record its software versions, and its spatial GAM for dispensing and poverty was not kept. Both were refitted in November 2026 with the versions listed.
-- The scripts omit Table S8, the Pareto and dependence-adjusted effective sample size diagnostics in Table S19(b), and rank-normalised diagnostics in Table S28. See `results.csv` for other partial coverage.
+- The scripts omit the Pareto shape estimates in Table S19(b) and the rank-normalised diagnostics in Table S28. See `results.csv` for other partial coverage.
 - The associations are between counties and cannot be read as effects on individuals.
 
 ## Citation and licence
