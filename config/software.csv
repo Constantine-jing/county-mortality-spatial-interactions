@@ -3,3 +3,5 @@ R,4.4.0,Bayesian fits and simulation GAMs (Linux; OpenBLAS 0.3.23 running one th
 R,4.5.2,pair screens; joint GAMs; summaries; checks; figures (Windows),no
 mgcv,1.9-3,all reported GAM tables; scripts 03 04 07 08 09 10,no
 sf,1.1.0,maps in Figures 1 2 6 7; script 10,no
+loo,2.10.1,Pareto shape estimates in Table S19(b); script 13 pareto,no
+posterior,1.8.0,"rank-normalised diagnostics; script 13 rank. Table S28 was computed with the definitions of version 1.7.0, written out in base R; its tail ESS is the column tail_ess for every quantity and fit. From version 1.8.0 the package counts the draws at or above the 95% point for the upper tail; that value is the column tail_ess_package and differs where draws tie at that point (3,684 in place of 3,677 for the spatial range in Table S28)",no

@@ -22,7 +22,7 @@ In RStudio, set the working directory to this folder and run `source("examples/t
 
 **`toy`** simulates 120 sites with a known interaction and fits the model with the code used for the paper. It prints both rate ratios and the four-corner contrast. `output/toy/toy_references.png` shows the same fit under two reference levels, and `output/toy/toy_results.csv` gives the numbers. The chains are short and the data invented, so the output illustrates the method only.
 
-**`preflight`** checks the required R files, the eight saved inputs and the benchmark table. It also lists selected prerequisites for the full study. Missing county downloads and optional packages are expected on a first run. A stage marked `present` still requires the remaining steps described in its script.
+**`preflight`** checks the required R files, the eight saved inputs of `check` and the benchmark table. It also lists selected prerequisites for the full study. Missing county downloads and optional packages are expected on a first run. A stage marked `present` still requires the remaining steps described in its script.
 
 ## Files
 
@@ -33,7 +33,7 @@ In RStudio, set the working directory to this folder and run `source("examples/t
 | `R/` | Spline bases, interaction, penalties, sampler, support region, diagnostics, GAM and simulation functions |
 | `scripts/` | The stages of the full study, numbered in order |
 | `config/` | Model settings and seeds, data sources, software versions, reference values |
-| `inputs/` | Saved results for `check`: draws of scalar quantities, summaries at grid points, scores by simulation replicate |
+| `inputs/` | Saved results for `check` and script 13: draws of scalar quantities, summaries at grid points, scores by simulation replicate |
 | `results.csv` | For every table and figure: script, output file and what has been verified |
 
 Generated files go to `output/`, county data to `data/`. Git ignores both folders.
@@ -43,7 +43,7 @@ Generated files go to `output/`, county data to `data/`. Git ignores both folder
 Run the scripts from this folder in the order shown. None of them starts another, and no script overwrites a fitted model. `results.csv` says which tables each one produces.
 
 1. Download the data described in [`config/data_sources.md`](config/data_sources.md).
-2. Install `mgcv` 1.9-3 for the GAMs and `sf` for the maps. [`config/software.csv`](config/software.csv) lists the versions used.
+2. Install `mgcv` 1.9-3 for the GAMs and `sf` for the maps. The optional script 13 needs `loo` and `posterior`. [`config/software.csv`](config/software.csv) lists the versions used.
 3. Run the stages below. Commands for a single chain, segment, task or replicate are examples. Complete every required run for a stage before moving on. The full study requires substantial computing time.
 
 ```sh
@@ -65,9 +65,17 @@ Rscript --vanilla scripts/09_simulation.R score
 Rscript --vanilla scripts/10_figures.R                              # all figures, or for example: 5 S1
 Rscript --vanilla scripts/11_quick_check_inputs.R                    # writes rebuilt files to output/inputs/
 Rscript --vanilla scripts/12_sampler_validation.R                    # needs no data; about a minute
+Rscript --vanilla scripts/13_additional_diagnostics.R pareto         # Table S19(b) Pareto shape; package loo; needs no data
+Rscript --vanilla scripts/13_additional_diagnostics.R rank           # Table S28 rank-normalised diagnostics; package posterior; needs no data
 ```
 
 Compare the regenerated files in `output/inputs/` with `inputs/` before replacing any saved results.
+
+Script 13 is optional and writes to `output/diagnostics/`. Both modes read the scalar draws saved in `inputs/` and need no county data, so they run without the steps above. Add `draws=chains` to use the saved chains of the fit instead, and `fit=national` or `fit=national_dispensing` to `rank` for the two other national fits.
+
+`inputs/national_unequal_precision_draws.csv.gz` holds the seven scalar series of the unequal-precision fit that its original summary saved, rounded to six significant digits. Script 11 does not rebuild this file.
+
+`rank` reports the tail effective sample size as defined in `posterior` up to version 1.7.1, the definition behind Table S28. The column `tail_ess_package` gives the value of the installed version. From version 1.8.0 the two differ where draws tie at the 95% point: for the spatial range of the unequal-precision fit, 3,684 in place of 3,677.
 
 The figures are drawn at their printed size in Arial. Add `font=<family>` to use another typeface; a wider one moves some keys. `results.csv` says what was compared with the manuscript figures.
 
@@ -109,12 +117,12 @@ All sources are public, but this repository contains no county records. CDC WOND
 
 ## Limitations
 
-- `check` recalculates results from saved draws and scores. It does not refit a model. The draws of the unequal-precision fit are not included, so its estimates are compared with stored summaries.
+- `check` recalculates results from saved draws and scores. It does not refit a model. It compares the estimates of the unequal-precision fit with stored summaries; only script 13 uses the scalar draws of that fit in `inputs/`.
 - The fast check uses the existing study fits. Only the toy command fits a model among the three entry points above. `results.csv` records what was recalculated, from which files.
 - A refit can differ in the last digits between processors and linear algebra libraries.
 - The script for the additional knot search of the expansion was not kept. `scripts/02_knots_and_support.R` checks the chosen knots.
 - The first pair screen in July 2026 did not record its software versions, and its spatial GAM for dispensing and poverty was not kept. Both were refitted in November 2026 with the versions listed.
-- The scripts omit the Pareto shape estimates in Table S19(b) and the rank-normalised diagnostics in Table S28. See `results.csv` for other partial coverage.
+- `results.csv` records the remaining partial coverage.
 - The associations are between counties and cannot be read as effects on individuals.
 
 ## Citation and licence

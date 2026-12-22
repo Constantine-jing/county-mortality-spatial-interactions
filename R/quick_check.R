@@ -294,7 +294,7 @@ run_quick_check <- function(dir = "inputs", published = file.path("config", "pub
         bad$description[i], format(bad$published[i]), format(bad$computed[i], digits = 8)))
   }
   cat("\n  Not covered here: refitting, and tables that need county data or full chains (results.csv lists them).\n")
-  cat("  The draws of the unequal-precision fit are not included; its estimates were stored when it was summarised.\n")
+  cat("  The estimates of the unequal-precision fit were stored when it was summarised; only script 13 uses its draws.\n")
   cat(sprintf("\n%s: %d of %d values match the benchmarks. Details: %s (%.1f s)\n",
       if (nrow(bad)) "QUICK CHECK FAILED" else "QUICK CHECK PASSED", sum(p$pass), nrow(p), f,
       proc.time()[[3]] - t0))

@@ -23,7 +23,7 @@ run_preflight <- function() {
       "scripts/04_sampling_variances.R", "scripts/05_fit.R", "scripts/06_summarise_fit.R",
       "scripts/07_gam_surface_comparison.R", "scripts/08_residual_diagnostics.R",
       "scripts/09_simulation.R", "scripts/10_figures.R", "scripts/11_quick_check_inputs.R",
-      "scripts/12_sampler_validation.R")
+      "scripts/12_sampler_validation.R", "scripts/13_additional_diagnostics.R")
   missing <- code[!file.exists(code)]
   if (length(missing)) {
     line("BROKEN", "missing R files", paste(missing, collapse = ", "))
@@ -54,7 +54,7 @@ run_preflight <- function() {
   cat("\nOptional packages (full study only)\n")
   have <- function(p) requireNamespace(p, quietly = TRUE)
   ver <- function(p) as.character(utils::packageVersion(p))
-  for (p in c("mgcv", "sf")) line(if (have(p)) "ok" else "missing", p,
+  for (p in c("mgcv", "sf", "loo", "posterior")) line(if (have(p)) "ok" else "missing", p,
       if (!have(p)) "see config/software.csv" else
       if (p == "mgcv" && ver(p) != "1.9.3") paste(ver(p), "installed; the reported fits used 1.9-3") else
       ver(p))
@@ -138,7 +138,9 @@ run_preflight <- function() {
       list("09 simulation: scores", c(file.path(sim, "responses.rds"), file.path(sim, "bayes"),
       file.path(sim, "gam"))),
       list("10 figures", c(counties("national"), tables("national"), shape), c("mgcv", "sf")),
-      list("11 inputs of the quick check", input_sources))
+      list("11 inputs of the quick check", input_sources),
+      list("13 additional diagnostics", file.path("inputs", paste0("national_", c("poverty_uninsurance",
+      "dispensing_poverty", "unequal_precision"), "_draws.csv.gz")), c("loo", "posterior")))
   for (s in stages) {
     gone <- s[[2]][!file.exists(s[[2]])]
     pk <- if (length(s) > 2) Filter(Negate(have), s[[3]]) else character(0)
