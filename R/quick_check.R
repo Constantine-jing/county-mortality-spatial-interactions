@@ -20,6 +20,13 @@ CHECK_FILES <- list(
     "exclude_zero", "exclude_zero_chain1", "exclude_zero_chain2")),
     "surface_means_by_chain.csv" = list(rows = 224L + 207L + 299L, key = c("fit", "grid_point"),
     columns = c("fit", "grid_point", "chain1_mean", "chain2_mean", "pooled_mean")),
+    "national_knot_sensitivity_draws.csv.gz" = list(rows = 72000L,
+    columns = c("chain", "log_rr_low_uninsurance", "log_rr_high_uninsurance",
+    "interaction_smoothing_variance", "log_contrast_grid_quartiles",
+    "log_contrast_grid_10th_90th", "residual_variance", "spatial_variance", "spatial_range")),
+    "knot_sensitivity_surface_points.csv" = list(rows = 224L, key = "grid_point",
+    columns = c("grid_point", "supported_lo", "supported_hi", "posterior_mean", "posterior_sd",
+    "chain1_mean", "chain2_mean")),
     "unequal_precision_summary.csv" = list(rows = 8L, key = "quantity", gaps = TRUE,
     columns = c("quantity", "mean", "median", "lo", "hi", "probability_negative", "ess_chain1", "ess_chain2",
     "split_rhat")),
@@ -177,6 +184,58 @@ derive_quick_check <- function(dir = "inputs") {
       max(abs(v$pooled_mean -
       g$posterior_mean)) > 1e-10) fail("the two files with the national surface disagree")
 
+  ## ---- knot-sensitivity fit (F12): ten instead of 12 uninsurance knots, all else as the main fit
+  ## (F8); 2 x 36,000 draws. The main fit stays the primary analysis.
+  w12 <- x[["national_knot_sensitivity_draws.csv.gz"]]
+  if (!identical(as.integer(table(w12$chain)),
+      c(36000L, 36000L))) fail("the two chains of the knot-sensitivity fit must have 36,000 draws each")
+  d12 <- w12$log_rr_high_uninsurance - w12$log_rr_low_uninsurance
+  c12 <- split(d12, w12$chain)
+  add("f12_contrast_quartiles", c(mean(d12), interval(d12), stats::sd(d12), exp(mean(d12)), mean(d12 < 0)),
+      c(est, "sd", "exp_mean", "probability_negative"))
+  add("f12_ratio", exp(interval(d12)), c("lo", "hi"))
+  add("f12_contrast_mcse", c(mcse_mean(c12), mcse_quantile(c12, 0.025), mcse_quantile(c12, 0.975)), est)
+  for (q in c("low", "high")) {
+    l <- exp(w12[[sprintf("log_rr_%s_uninsurance", q)]])
+    add(paste0("f12_rr_", q), c(stats::median(l), interval(l)), c("median", "lo", "hi"))
+  }
+  for (q in c("grid_quartiles", "grid_10th_90th")) {
+    v <- w12[[paste0("log_contrast_", q)]]
+    add(paste0("f12_contrast_", q), c(mean(v), interval(v)), est)
+  }
+  diagnose(w12, "f12")
+  ## change against the main fit at the same comparison levels
+  add("f12_change", c(mean(d12) - mean(d), (mean(d12) - mean(d)) / stats::sd(d),
+      diff(interval(d12)) / diff(interval(d))), c("mean", "in_main_sd", "width_ratio"))
+  ## its surface at the same 224 points, centred over them
+  s12 <- x[["knot_sensitivity_surface_points.csv"]]
+  if (!identical(s12$grid_point, g$grid_point)) fail("the surface files of the two knot choices are not aligned")
+  if (max(abs(colMeans(s12[c("chain1_mean", "chain2_mean", "posterior_mean")]))) > 1e-10 ||
+      max(abs((s12$chain1_mean + s12$chain2_mean) / 2 - s12$posterior_mean)) > 1e-10)
+  fail("knot_sensitivity_surface_points.csv is inconsistent")
+  knots <- excludes_zero(s12$supported_lo, s12$supported_hi)
+  add("f12_surface", c(sum(knots), stats::median(s12$supported_hi - s12$supported_lo), range(s12$posterior_mean),
+      stats::cor(s12$chain1_mean, s12$chain2_mean), max(abs(s12$chain1_mean - s12$chain2_mean))),
+      c("excluded", "width", "min", "max", "correlation", "largest_difference"))
+  ## distance of the nearer interval end from zero, in posterior standard deviations
+  nearer <- function(lo, hi, sd) pmin(abs(lo), abs(hi)) / sd
+  differ <- supported != knots
+  add("f12_against_main", c(sum(supported & knots),
+      sum(supported & knots & sign(g$posterior_mean) == sign(s12$posterior_mean)), sum(supported & !knots),
+      sum(!supported & knots), sum(differ), stats::cor(g$posterior_mean, s12$posterior_mean),
+      max(abs(s12$posterior_mean - g$posterior_mean)),
+      max(pmax(nearer(g$supported_lo, g$supported_hi, g$posterior_sd),
+      nearer(s12$supported_lo, s12$supported_hi, s12$posterior_sd))[differ]),
+      sum(s12$posterior_sd < g$posterior_sd), stats::median(s12$posterior_sd / g$posterior_sd)),
+      c("both", "both_same_sign", "main_only", "knots_only", "status_changed", "correlation", "largest_change",
+      "nearer_end", "sd_smaller", "sd_ratio"))
+  ## the two points of the main fit described in Section S4.2: largest absolute mean overall, and
+  ## among points with at least ten counties within 0.075
+  dense <- which(g$counties_within_0.075 >= 10)
+  at <- c(overall = which.max(abs(g$posterior_mean)), supported = dense[which.max(abs(g$posterior_mean[dense]))])
+  for (q in names(at)) add(paste0("f12_extreme_", q),
+      as.numeric(s12[at[[q]], c("posterior_mean", "supported_lo", "supported_hi")]), est)
+
   ## ---- unequal-precision fit: values stored when its chains were summarised
   u <- x[["unequal_precision_summary.csv"]]
   row <- function(k) {
@@ -240,8 +299,8 @@ read_benchmarks <- function(path) {
   if (!file.exists(path)) stop("Missing comparison file: ", path, call. = FALSE)
   p <- utils::read.csv(path, stringsAsFactors = FALSE)
   need <- c("id", "paper_item", "description", "published", "digits", "kind", "support")
-  if (!all(need %in% names(p)) || nrow(p) != 381L)
-    stop("Expected 381 reference values and all required columns in ", path, call. = FALSE)
+  if (!all(need %in% names(p)) || nrow(p) != 437L)
+    stop("Expected 437 reference values and all required columns in ", path, call. = FALSE)
   if (anyNA(p[need]) || any(!nzchar(trimws(p$id))) || anyDuplicated(p$id) ||
       !is.numeric(p$published) || any(!is.finite(p$published)) ||
       !all(p$digits %in% 0:6) || !all(p$kind %in% c("count", "value")))
@@ -280,6 +339,8 @@ run_quick_check <- function(dir = "inputs", published = file.path("config", "pub
       show("rr_ratio_pooled_exp_mean_log", 3), show("rr_ratio_pooled_lo", 3), show("rr_ratio_pooled_hi", 3)))
   cat(sprintf("  The same, allowing for unequal rate precision      %s [%s, %s]\n",
       show("unequal_ratio_mean", 3), show("unequal_ratio_lo", 3), show("unequal_ratio_hi", 3)))
+  cat(sprintf("  The same with ten instead of 12 uninsurance knots  %s [%s, %s]\n",
+      show("f12_contrast_quartiles_exp_mean", 3), show("f12_ratio_lo", 3), show("f12_ratio_hi", 3)))
   cat(sprintf("  Pointwise 95%% intervals excluding zero, of %d     %d (county reference), %d (supported points), %d (full grid)\n",
       n("points"), n("county_excluded"), n("supported_excluded"), n("full_grid_excluded")))
   cat(sprintf("  Points whose status depends on the reference       %d\n", n("references_status_changed")))

@@ -1,5 +1,10 @@
 ## Figures 1 to 7 and S1 to S5, drawn at the size at which they are printed.
 ##   Rscript --vanilla scripts/10_figures.R [1 2 3 4 5 6 7 S1 S2 S3 S4 S5] [font=Arial]     (default: all)
+## Options for the artwork submitted to the journal (the defaults draw every file as before):
+##   keys=no key1=yes letters=yes   omit the keys that the captions repeat, keep the key of Figure 1,
+##                                  and letter the panels of Figures 2 and 4
+##   out=<folder>                   write somewhere other than output/figures/
+## The submitted Figures 2 and 5 are the two panel files set one above the other on one page.
 ## Writes PDF files to output/figures/. Each figure needs only what is listed here:
 ##   1, 2     data/counties (national) and the county boundary file; package sf
 ##   3        data/counties (national)
@@ -14,7 +19,13 @@ wanted <- positional()
 ALL <- c(1:7, paste0("S", 1:5))
 if (!length(wanted)) wanted <- ALL
 if (!all(wanted %in% ALL)) stop("figures: ", paste(ALL, collapse = " "), call. = FALSE)
-OUT <- file.path("output", "figures")
+OUT <- option("out", file.path("output", "figures"))
+KEYS_ON <- !identical(option("keys", "yes"), "no")
+KEY1_ON <- KEYS_ON || identical(option("key1", "no"), "yes")
+LETTERS_ON <- identical(option("letters", "no"), "yes")
+# bold letter in the upper left corner of the page
+corner_letter <- function(tag) if (LETTERS_ON) text(grconvertX(0.02, "inches", "user"),
+    grconvertY(1, "ndc", "user") - yinch(0.02), tag, font = 2, adj = c(0, 1), xpd = NA)
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 need_file <- function(f) {
   if (!file.exists(f)) stop(f, " is missing; see the list at the top of scripts/10_figures.R", call. = FALSE)
@@ -190,6 +201,7 @@ if ("1" %in% wanted) {
     par(mar = c(0, 0, 0, 0), cex = 1)
     plot.new()
     plot.window(c(0, 1), c(0, 1), xaxs = "i", yaxs = "i")
+    if (KEY1_ON)
     for (i in list(1:3, 4:5)) legend(if (i[1] == 1L) 0.02 else 0.44, 1.02, legend = keys[i], fill = COL[i],
         border = c(rep("grey30", 4), "black")[i], bty = "n", cex = SMALL, x.intersp = 0.6, y.intersp = 1.05)
   })
@@ -205,7 +217,8 @@ if ("2" %in% wanted) {
   draw_pdf("figure_2a", W, (W - 0.72 - 0.04) * ASPECT + 0.20, function() {
     layout(matrix(1:2, nrow = 1), widths = c(W - 0.72, 0.72))
     draw_map(fill, c(1.2, 0.1, 0.1, 0.1))
-    map_key(0.50, excluded_keys, c(GREY_EXCLUDED, GREY_CT))
+    if (KEYS_ON) map_key(0.50, excluded_keys, c(GREY_EXCLUDED, GREY_CT))
+    corner_letter("A")
     t <- rates[log(rates) >= lo & log(rates) <= hi]
     colour_bar(pal, lo, hi, log(t), sprintf("%g", t), mar = c(3.2, 0.5, 2.2, 3.6),
         side = "Deaths per 100,000 person-years", side_line = 2.35)
@@ -223,6 +236,7 @@ if ("2" %in% wanted) {
     lines(density(x$y), lwd = 1.6, col = BLUE)
     # one tick per county, below the zero line
     segments(x$y, -0.034, x$y, -0.008, lwd = 0.4, col = grDevices::adjustcolor("grey20", 0.30))
+    corner_letter("B")
   })
 }
 if ("3" %in% wanted) {
@@ -258,11 +272,13 @@ if ("3" %in% wanted) {
       x + strwidth(label, cex = SMALL) + 2.2 * em
     }
     x0 <- par("usr")[1]
+    if (KEYS_ON) {
     x1 <- entry(x0, y + row, "Excluded grid point", pch = 0, col = "grey62", cex = 0.8, lwd = 0.6)
     x1 <- entry(x1, y + row, "Retained grid point", pch = 15, col = BLUE, cex = 0.9)
     entry(x1, y + row, "County", pch = 16, col = "grey10", cex = 0.5)
     x1 <- entry(x0, y, "Convex hull", lty = 2, col = "grey10", lwd = 1.0)
     entry(x1, y, "1st\u201399th percentile rectangle", lty = 3, col = "grey10", lwd = 1.3)
+    }
   })
 }
 
@@ -317,11 +333,13 @@ if (any(wanted %in% c("4", "S2"))) {
         par(mar = c(3.0, 2.6, 1.7, 0.6), cex = 1, mgp = c(1.8, 0.4, 0))
         effect_panel(z, j, range(z$lo, z$hi, z$gam))
         title(xlab = paste0(XLAB[j], if (j == 1L) " (log scale)"), line = 1.55)
+        if (LETTERS_ON) panel_title(LETTERS[j], TITLE[j]) else
         mtext(TITLE[j], side = 3, line = 0.35, adj = 0)
       }
       mtext("Centred effect (log rate)", side = 2, outer = TRUE, line = 0.3, las = 0,
           at = c(0.775, 0.275) + TRIM / H * c(0.225, 0.725))
       page(W, H)
+      if (KEYS_ON)
       key_row(KEYS, swatches(0.045), H - 0.13, seg = 0.20, gap = 0.06, sep = 0.13, left = 0.42)
     })
   }
@@ -516,6 +534,7 @@ if ("5" %in% wanted) {
     a <- LEFT + 0.07
     b <- LEFT + 2.68
     key <- function(x, y, label) text(x + 0.17, y, label, adj = c(0, 0.5), cex = SMALL)
+    if (KEYS_ON) {
     points(a, y[1], pch = 16, cex = 0.45, col = "grey10")
     key(a, y[1], "County")
     points(a, y[2], pch = 4, cex = 0.80, lwd = 0.9)
@@ -526,6 +545,7 @@ if ("5" %in% wanted) {
     key(b, y[1], "Largest absolute posterior mean overall")
     diamond(b, y[2], 0.070)
     key(b, y[2:3], c("Largest absolute posterior mean with at least", "10 nearby counties"))
+    }
   })
   draw_pdf("figure_5b", W, 2.20, function() {
     layout(matrix(1:4, nrow = 1), widths = rep(c((W - 2 * BAR) / 2, BAR), 2))
@@ -592,7 +612,7 @@ if (any(wanted %in% c("6", "7"))) {
     draw_pdf(name, W, (W - 0.74 - 0.03) * ASPECT + key_top - 0.06, function() {
       layout(matrix(1:2, nrow = 1), widths = c(W - 0.74, 0.74))
       draw_map(fill, c((key_top - 0.10) / LINE, 0.1, 0.1, 0.1))
-      map_key(key_top, keys, key_fill)
+      if (KEYS_ON) map_key(key_top, keys, key_fill)
       bar(lim)
     })
   }

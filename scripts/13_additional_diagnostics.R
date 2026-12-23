@@ -4,8 +4,9 @@
 ## Both take draws=<file>|chains and out=output/diagnostics.
 ## pareto  Pareto shape of the importance ratios used to reweight the national fit to another scale
 ##         of the smoothing prior (Table S19(b)). Package loo. Writes pareto_shape.csv.
-## rank    Rank-normalised split R-hat, bulk and tail effective sample sizes (Table S28), next to
-##         the effective sample size by chain and the split R-hat used for the convergence rule.
+## rank    Rank-normalised split R-hat, bulk and tail effective sample sizes (Table S28; Sections
+##         S5.4 and S5.5 with fit=national, national_dispensing or national_knots10), next to the
+##         effective sample size by chain and the split R-hat used for the convergence rule.
 ##         Package posterior. Writes rank_diagnostics_<fit>.csv.
 ## Both read the scalar draws of the fit saved in inputs/ and need no county data. draws=chains
 ## reads the saved chains of the fit instead, and the rank mode then also the county sample.
@@ -20,9 +21,9 @@ fit <- option("fit", if (mode == "pareto") "national" else "national_unequal_pre
 if (!fit %in% names(FITS)) stop("fits: ", paste(names(FITS), collapse = ", "), call. = FALSE)
 F <- FITS[[fit]]
 chains_of <- seq_along(F$seeds)
-## the three national fits have their scalar draws in inputs/; the other fits are read from their chains
+## four national fits have their scalar draws in inputs/; the other fits are read from their chains
 SAVED <- c(national = "national_poverty_uninsurance", national_dispensing = "national_dispensing_poverty",
-    national_unequal_precision = "national_unequal_precision")
+    national_unequal_precision = "national_unequal_precision", national_knots10 = "national_knot_sensitivity")
 src <- option("draws", if (fit %in% names(SAVED)) file.path("inputs", paste0(SAVED[[fit]], "_draws.csv.gz")) else
     "chains")
 other <- names(SAVED)[paste0(SAVED, "_draws.csv.gz") == basename(src)]

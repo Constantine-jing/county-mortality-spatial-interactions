@@ -1,7 +1,8 @@
 ## Regenerates the compact files in inputs/ from the full outputs. Fits nothing.
 ##   Rscript --vanilla scripts/11_quick_check_inputs.R [out=output/inputs]
-## Needs: the chains of the two national fits; 06_summarise_fit.R for the fits national,
-## national_dispensing, expansion and national_unequal_precision; 09_simulation.R score.
+## Needs: the chains of the fits national, national_dispensing and national_knots10;
+## 06_summarise_fit.R for those three fits, expansion and national_unequal_precision;
+## 09_simulation.R score.
 ## Writes to output/inputs by default: compare the files before replacing those in inputs/.
 ## They hold draws of scalar quantities, summaries at grid points and scores by simulation
 ## replicate, and no county records.
@@ -22,10 +23,14 @@ put <- function(x, name) {
   say("wrote %s (%.0f KB)", f, file.size(f) / 1024)
 }
 
-## ---- draws of the two national fits, rounded to five or six significant digits
+## ---- draws of the three national fits with constant residual variance, rounded to five or six
+## significant digits. The knot-sensitivity fit (F12) has the columns of the main fit (F8).
 data <- read_counties("national")
 level <- function(j, p) comparison_levels(data$X[, j], p)
-for (fit in c("national", "national_dispensing")) {
+DRAWS <- c(national = "national_poverty_uninsurance_draws.csv.gz",
+    national_dispensing = "national_dispensing_poverty_draws.csv.gz",
+    national_knots10 = "national_knot_sensitivity_draws.csv.gz")
+for (fit in names(DRAWS)) {
   m <- build_model(data, FITS[[fit]]$settings)
   p <- m$pair
   ic <- interaction_columns(m)
@@ -44,7 +49,7 @@ for (fit in c("national", "national_dispensing")) {
     main <- drop(d$coef[, uc] %*% (f[2, ] - f[1, ]))
     q <- b %*% t(W)
     con <- function(A) signif(drop(b %*% crossprod(A, CONTRAST)), 5)
-    out <- if (fit == "national") data.frame(chain = k,
+    out <- if (fit != "national_dispensing") data.frame(chain = k,
         log_rr_low_uninsurance = signif(main + q[, 2] - q[, 1], 6),
         log_rr_high_uninsurance = signif(main + q[, 4] - q[, 3], 6)) else data.frame(chain = k,
         log_contrast = con(W))
@@ -53,8 +58,7 @@ for (fit in c("national", "national_dispensing")) {
         log_contrast_grid_10th_90th = con(near(c(0.1, 0.9))), residual_variance = signif(d$residual_var, 5),
         spatial_variance = signif(d$spatial_var, 5), spatial_range = signif(d$range, 5))
   }))
-  put(z, if (fit == "national") "national_poverty_uninsurance_draws.csv.gz" else
-      "national_dispensing_poverty_draws.csv.gz")
+  put(z, DRAWS[[fit]])
 }
 
 ## ---- the 224 supported points of the national poverty-uninsurance models
@@ -70,6 +74,12 @@ put(cbind(g, unequal_precision_lo = k$supported_lo, unequal_precision_hi = k$sup
     unequal_precision_mean = k$supported_mean, unequal_precision_sd = k$supported_sd),
     "national_surface_points.csv")
 put(summary_table("national", "references"), "national_reference_levels.csv")
+## the same points in the knot-sensitivity fit, supported-grid reference (Section S5.5, Table S35)
+k <- summary_table("national_knots10", "surface")
+stopifnot(identical(k$grid_point, s$grid_point))
+put(data.frame(grid_point = k$grid_point, supported_lo = k$supported_lo, supported_hi = k$supported_hi,
+    posterior_mean = k$supported_mean, posterior_sd = k$supported_sd, chain1_mean = k$supported_mean_chain1,
+    chain2_mean = k$supported_mean_chain2), "knot_sensitivity_surface_points.csv")
 
 ## ---- posterior mean surfaces by chain; diagnostics of the unequal-precision fit
 put(do.call(rbind, lapply(c("national", "national_dispensing", "expansion"), function(fit) {

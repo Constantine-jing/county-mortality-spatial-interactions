@@ -1,6 +1,7 @@
 ## One chain, or one segment of a chain, of a reported Bayesian fit.
 ##   Rscript --vanilla scripts/05_fit.R <fit> <chain> [segment]
 ##   fits: pilot_first_run pilot expansion national national_dispensing national_unequal_precision
+##         national_knots10
 ##
 ## EXPENSIVE: hours to days per chain (README.md lists the recorded times). To see
 ## that a fit runs on your machine, use a few iterations and a separate folder:

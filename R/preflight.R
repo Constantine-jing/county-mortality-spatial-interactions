@@ -23,7 +23,8 @@ run_preflight <- function() {
       "scripts/04_sampling_variances.R", "scripts/05_fit.R", "scripts/06_summarise_fit.R",
       "scripts/07_gam_surface_comparison.R", "scripts/08_residual_diagnostics.R",
       "scripts/09_simulation.R", "scripts/10_figures.R", "scripts/11_quick_check_inputs.R",
-      "scripts/12_sampler_validation.R", "scripts/13_additional_diagnostics.R")
+      "scripts/12_sampler_validation.R", "scripts/13_additional_diagnostics.R",
+      "scripts/14_estimability.R")
   missing <- code[!file.exists(code)]
   if (length(missing)) {
     line("BROKEN", "missing R files", paste(missing, collapse = ", "))
@@ -38,7 +39,7 @@ run_preflight <- function() {
   source(file.path("R", "simulation.R"))
   source(file.path("R", "quick_check.R"))
   required(all(vapply(FITS, function(f) sum(f$segments) == f$settings$n_iter &&
-      f$segments[1] > f$settings$n_burn && length(f$settings$knots) == 4L, TRUE)), "settings of the six fits",
+      f$segments[1] > f$settings$n_burn && length(f$settings$knots) == 4L, TRUE)), "settings of the seven fits",
       "config/settings.R is inconsistent")
   e <- tryCatch({
     for (f in names(CHECK_FILES)) read_check_input(f, "inputs")
@@ -49,7 +50,7 @@ run_preflight <- function() {
     read_benchmarks(file.path("config", "published_values.csv"))
     ""
   }, error = conditionMessage)
-  required(!nzchar(e), "381 reference values", e)
+  required(!nzchar(e), "437 reference values", e)
 
   cat("\nOptional packages (full study only)\n")
   have <- function(p) requireNamespace(p, quietly = TRUE)
@@ -116,7 +117,8 @@ run_preflight <- function() {
   v <- file.path("output", "sampling_variances.rds")
   sim <- file.path("output", "simulation")
   input_sources <- c(counties("national"), chains("national"), chains("national_dispensing"),
-      tables("national"), tables("national_dispensing"), tables("expansion"),
+      chains("national_knots10"), tables("national"), tables("national_dispensing"),
+      tables("national_knots10"), tables("expansion"),
       file.path("output", "summary", "national", "references.csv"),
       file.path("output", "summary", "national_unequal_precision",
           c("surface.csv", "parameters.csv", "contrasts.csv", "diagnostics.csv")),
@@ -128,7 +130,7 @@ run_preflight <- function() {
       list("03 GAM screens", both, "mgcv"),
       list("04 sampling variances", c(counties("national"), gam("national"))),
       list("05 fit: pilot, expansion", c(counties("pilot"), counties("expansion"))),
-      list("05 fit: national, two interactions", counties("national")),
+      list("05 fit: national, constant variance (three fits)", counties("national")),
       list("05 fit: national, unequal precision", c(counties("national"), v)),
       list("06 summaries of a fit", chains("national")),
       list("07 GAM surface comparison", c(gam("national"), tables("national")), "mgcv"),
@@ -140,7 +142,8 @@ run_preflight <- function() {
       list("10 figures", c(counties("national"), tables("national"), shape), c("mgcv", "sf")),
       list("11 inputs of the quick check", input_sources),
       list("13 additional diagnostics", file.path("inputs", paste0("national_", c("poverty_uninsurance",
-      "dispensing_poverty", "unequal_precision"), "_draws.csv.gz")), c("loo", "posterior")))
+      "dispensing_poverty", "unequal_precision", "knot_sensitivity"), "_draws.csv.gz")), c("loo", "posterior")),
+      list("14 estimability of the contrasts", counties("national")))
   for (s in stages) {
     gone <- s[[2]][!file.exists(s[[2]])]
     pk <- if (length(s) > 2) Filter(Negate(have), s[[3]]) else character(0)

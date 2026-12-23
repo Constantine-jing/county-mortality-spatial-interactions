@@ -44,6 +44,11 @@ FITS <- list(
     seeds = c(1L, 2L), segments = rep(15000L, 4),
     settings = with_common(knots = c(16L, 16L, 12L, 10L), pair = DISPENSING_POVERTY, n_iter = 60000L,
                            step_residual = 0.25)),
+  national_knots10 = list(          # post hoc knot-sensitivity fit: ten instead of 12 uninsurance knots; F8 stays primary
+    label = "National poverty-uninsurance, ten uninsurance knots (F12)", sample = "national", support = 224L,
+    seeds = c(1L, 2L), segments = 40000L,
+    settings = with_common(knots = c(16L, 16L, 10L, 10L), pair = POVERTY_UNINSURANCE, n_iter = 40000L,
+                           step_residual = 0.25)),
   national_unequal_precision = list(
     label = "National poverty-uninsurance with fixed sampling variances", sample = "national", support = 224L,
     seeds = c(1L, 2L), segments = 40000L, sampling_variances = TRUE,
